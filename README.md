@@ -4,14 +4,13 @@ Code and reproducibility artifacts for the ICASSP 2027 submission:
 
 > Anonymous authors, “Aggregation-Aware Strength-Guided Calibration for Information Fusion over Incomplete Directed Graphs,” under review, 2027.
 
-## Reviewer resources
+## Author Response and Supplementary Material
 
-- [Extended author response (V4.6)](REBUTTAL.md)
-- [Detailed supplementary experiments and results](REBUTTAL_EXPERIMENTS.md)
-- [ASGC calibration](src/models/asgc.py) and [graph attention model](src/models/gat.py)
-- [Experiment index and reproduction instructions](docs/REBUTTAL_REPRODUCTION.md)
+The following materials address the reviewers' comments and provide additional experimental evidence for the theoretical and methodological contributions of ASGC.
 
-Reproduction writes to fresh directories under `results/replay/` by default for paper scripts, or to a fresh user-specified directory under `results/rebuttal/` for supplementary scripts.
+- [Response to Reviewers](REBUTTAL.md)
+- [Supplementary Experimental Results](REBUTTAL_EXPERIMENTS.md)
+- [Reproduction Instructions](docs/REBUTTAL_REPRODUCTION.md)
 
 ## Overview
 
@@ -59,6 +58,8 @@ data/METR-LA/             local location for user-prepared METR-LA files
 ```
 
 ## Paper-to-Code Map
+
+[ASGC calibration](src/models/asgc.py) and the [graph attention model](src/models/gat.py) implement the main method.
 
 | Paper component | Implementation |
 |---|---|
@@ -231,6 +232,8 @@ After averaging the two masks within each test graph, `E_w` and `E_{x,2}^{METR}`
 The six test subsets are node-disjoint but are not claimed to all be connected.
 
 ## Reproducibility
+
+Reproduction writes to fresh directories under `results/replay/` by default for paper scripts, or to a fresh user-specified directory under `results/rebuttal/` for supplementary scripts. The runners reject existing output directories.
 
 ```bash
 pytest -q

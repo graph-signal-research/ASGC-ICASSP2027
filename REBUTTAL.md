@@ -1,4 +1,5 @@
-# ASGC: Extended author response and supplementary experiments
+# Response to Reviewers and Supplementary Experiments
+*Aggregation-Aware Strength-Guided Calibration for Information Fusion over Incomplete Directed Graphs*
 
 ## Author response
 
