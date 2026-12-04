@@ -1,0 +1,166 @@
+formula_version: V1.2.4
+protocol_version: controlled-scenario-library-v2
+library_id: asgc_observation_ratio_robustness_v1
+master_seed: 202609040401
+project:
+  expert_count: 10
+  alternative_count: 6
+  criterion_count: 4
+  expert_labels:
+  - DM01
+  - DM02
+  - DM03
+  - DM04
+  - DM05
+  - DM06
+  - DM07
+  - DM08
+  - DM09
+  - DM10
+  alternative_labels:
+  - A01
+  - A02
+  - A03
+  - A04
+  - A05
+  - A06
+  criteria:
+  - name: criterion_01
+    data_type: numeric
+    unit: normalized_unit
+    direction: benefit
+    valid_range:
+    - 0.0
+    - 1.0
+    missing_rule: f1_6_expert_bias
+    weight: 0.25
+  - name: criterion_02
+    data_type: numeric
+    unit: normalized_unit
+    direction: cost
+    valid_range:
+    - 0.0
+    - 1.0
+    missing_rule: f1_6_expert_bias
+    weight: 0.25
+  - name: criterion_03
+    data_type: numeric
+    unit: normalized_unit
+    direction: benefit
+    valid_range:
+    - 0.0
+    - 1.0
+    missing_rule: f1_6_expert_bias
+    weight: 0.25
+  - name: criterion_04
+    data_type: numeric
+    unit: normalized_unit
+    direction: cost
+    valid_range:
+    - 0.0
+    - 1.0
+    missing_rule: f1_6_expert_bias
+    weight: 0.25
+  trust_value_range:
+  - 0.0
+  - 1.0
+  conformal_alpha: 0.1
+  q_obs: 1.0
+  budget:
+    initial: 20.0
+    unit_feedback_cost: 1.0
+  consensus_thresholds:
+    group: 0.85
+    individual: 0.8
+  state_bin_config:
+    bin_count: 4
+    method: empirical_quantile
+    table_path: results/formal_state_bins_pending_stage2.json
+    cutpoint_merge_tolerance: 1.0e-12
+    quantile_method: linear
+  edge_split:
+    outer_train: 0.6
+    calibration: 0.2
+    test: 0.2
+    inner_validation_ratio: 0.2
+    seed: 2026073012
+  granularity_size: 1
+  ablation:
+    use_edge_reliability: true
+    use_prospect_response: true
+    use_dynamic_trust: true
+    use_q_learning: true
+  random_seed: 2026073013
+generation:
+  assessment:
+    latent_utility_range:
+    - 0.15
+    - 0.85
+    ensure_each_scenario_criterion_observed: true
+  trust:
+    latent_dimension: 4
+    base_logit: 0.0
+    sender_bias_std: 0.4
+    receiver_bias_std: 0.4
+    interaction_scale: 0.7
+    directed_noise_std: 0.1
+    asymmetry_tolerance: 1.0e-08
+    max_generation_attempts: 20
+  opinion_structures:
+    baseline:
+      mode: baseline
+      strength: 0.0
+      minority_fraction: 0.2
+    two_camp_moderate:
+      mode: two_camp
+      strength: 1.75
+      minority_fraction: 0.2
+    two_camp_severe:
+      mode: two_camp
+      strength: 3.0
+      minority_fraction: 0.2
+    minority_outlier:
+      mode: minority_outlier
+      strength: 3.25
+      minority_fraction: 0.2
+    three_camp:
+      mode: three_camp
+      strength: 2.25
+      minority_fraction: 0.2
+factors:
+  assessment_missing_rates:
+  - 0.1
+  - 0.3
+  trust_observed_edge_ratios:
+  - 0.4
+  expert_bias_stds:
+  - 0.15
+  assessment_noise_stds:
+  - 0.08
+  opinion_structure_profiles:
+  - baseline
+  - two_camp_moderate
+  - two_camp_severe
+  - minority_outlier
+  - three_camp
+split:
+  train_replicates_per_condition: 1
+  validation_replicates_per_condition: 1
+  sealed_test_replicates_per_condition: 1
+  assignment_seed: 202609040402
+  sealed_test: true
+acceptance:
+  exploratory_episodes_per_train_scenario: 4
+  minimum_initial_below_group_threshold_fraction: 0.3
+  minimum_initial_below_individual_threshold_fraction: 0.3
+  minimum_multi_round_episode_fraction: 0.2
+  minimum_maximum_round_index: 3
+  minimum_distinct_terminal_reasons: 2
+  require_both_actions_observed: true
+  require_nontrivial_profile_gradient: true
+metadata:
+  evidence_role: independent observation-ratio robustness test base graphs
+  parameter_selection: false
+  gat_retrained_per_test_instance_with_frozen_protocol: true
+  asgc_scaler_or_ridge_refit: false
+  nested_masks_constructed_separately: true

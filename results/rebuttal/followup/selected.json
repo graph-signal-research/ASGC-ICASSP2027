@@ -1,0 +1,26 @@
+{
+  "synthetic": {
+    "Direct-Strength": {
+      "direct_hidden": 8,
+      "direct_epochs": 80,
+      "direct_lr": 0.005
+    },
+    "Direct-Weight": {
+      "direct_hidden": 8,
+      "direct_epochs": 150,
+      "direct_lr": 0.005
+    }
+  },
+  "METR-LA": {
+    "Direct-Strength": {
+      "direct_hidden": 30,
+      "direct_epochs": 150,
+      "direct_lr": 0.005
+    },
+    "Direct-Weight": {
+      "direct_hidden": 24,
+      "direct_epochs": 80,
+      "direct_lr": 0.005
+    }
+  }
+}

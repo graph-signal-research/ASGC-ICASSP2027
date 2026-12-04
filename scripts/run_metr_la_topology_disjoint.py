@@ -609,11 +609,11 @@ def summarize(metrics, out_dir):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--data-dir', default='data/METR-LA')
-    parser.add_argument('--output-dir', default='results/topology_disjoint_metr_la')
+    parser.add_argument('--output-dir', default='results/replay/paper-metr-la')
     args = parser.parse_args()
     data_dir = ROOT / args.data_dir
     out_dir = ROOT / args.output_dir
-    out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir.mkdir(parents=True, exist_ok=False)
 
     # Crucial ordering: the node split is fixed from locations before adjacency is loaded.
     groups, unused, split_manifest = location_only_groups(data_dir)

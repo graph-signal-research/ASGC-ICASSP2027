@@ -203,6 +203,7 @@ def main() -> None:
     parser.add_argument('--config', default='configs/synthetic.yaml')
     parser.add_argument('--metr-config', default='configs/metr_la.yaml')
     parser.add_argument('--smoke-test', action='store_true')
+    parser.add_argument('--output-dir', default='results/replay/paper-tables')
     args = parser.parse_args()
 
     synthetic_config = load_config(args.config)
@@ -212,8 +213,8 @@ def main() -> None:
         output = Path(temporary.name)
     else:
         temporary = None
-        output = ROOT / 'results/reproduced/tables'
-        output.mkdir(parents=True, exist_ok=True)
+        output = ROOT / args.output_dir
+        output.mkdir(parents=True, exist_ok=False)
 
     table1 = synthetic_table(synthetic_config)
     table2 = metr_la_table(metr_config)

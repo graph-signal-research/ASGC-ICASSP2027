@@ -1,0 +1,16 @@
+seed: 2026120202
+initializations: [2026120211, 2026120212, 2026120213]
+subsamples: 12
+alphas: [0.01, 0.1, 1, 10, 100, 1000, 10000]
+bootstrap: 5000
+direct_weight_decay: 0.0001
+search:
+  synthetic:
+    - {direct_hidden: 8, direct_epochs: 80, direct_lr: 0.005}
+    - {direct_hidden: 8, direct_epochs: 150, direct_lr: 0.005}
+    - {direct_hidden: 12, direct_epochs: 100, direct_lr: 0.003}
+  METR-LA:
+    - {direct_hidden: 24, direct_epochs: 80, direct_lr: 0.005}
+    - {direct_hidden: 30, direct_epochs: 150, direct_lr: 0.005}
+    - {direct_hidden: 30, direct_epochs: 100, direct_lr: 0.003}
+

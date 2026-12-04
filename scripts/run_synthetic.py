@@ -106,6 +106,7 @@ def main() -> None:
     )
     parser.add_argument('--config', default='configs/synthetic.yaml')
     parser.add_argument('--smoke-test', action='store_true')
+    parser.add_argument('--output-dir', default='results/replay/paper-synthetic')
     args = parser.parse_args()
 
     if args.smoke_test:
@@ -114,8 +115,8 @@ def main() -> None:
 
     cfg = load_config(args.config)
     frozen_dir = ROOT / cfg['frozen_results_dir']
-    output_dir = ROOT / cfg['output_dir']
-    output_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = ROOT / args.output_dir
+    output_dir.mkdir(parents=True, exist_ok=False)
 
     per_scenario = pd.read_csv(frozen_dir / 'table1_per_scenario.csv')
     frozen_summary = pd.read_csv(frozen_dir / 'table1_summary.csv')

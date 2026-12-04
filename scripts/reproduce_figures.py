@@ -193,6 +193,7 @@ def main() -> None:
     )
     parser.add_argument("--config", default="configs/synthetic.yaml")
     parser.add_argument("--smoke-test", action="store_true")
+    parser.add_argument("--output-dir", default="results/replay/paper-figures")
     args = parser.parse_args()
 
     config = load_config(args.config)
@@ -202,8 +203,8 @@ def main() -> None:
         output = Path(temporary.name)
     else:
         temporary = None
-        output = ROOT / "figures"
-        output.mkdir(exist_ok=True)
+        output = ROOT / args.output_dir
+        output.mkdir(parents=True, exist_ok=False)
     draw_fig3(source, output)
     draw_fig4(source, output)
     draw_fig5(source, output)

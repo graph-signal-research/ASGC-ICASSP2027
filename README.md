@@ -4,6 +4,15 @@ Code and reproducibility artifacts for the ICASSP 2027 submission:
 
 > Anonymous authors, “Aggregation-Aware Strength-Guided Calibration for Information Fusion over Incomplete Directed Graphs,” under review, 2027.
 
+## Reviewer resources
+
+- [Extended author response (V4.6)](REBUTTAL.md)
+- [Detailed supplementary experiments and results](REBUTTAL_EXPERIMENTS.md)
+- [ASGC calibration](src/models/asgc.py) and [graph attention model](src/models/gat.py)
+- [Experiment index and reproduction instructions](docs/REBUTTAL_REPRODUCTION.md)
+
+Reproduction writes to fresh directories under `results/replay/` by default for paper scripts, or to a fresh user-specified directory under `results/rebuttal/` for supplementary scripts.
+
 ## Overview
 
 Aggregation-Aware Strength-Guided Calibration (ASGC) studies directed graph completion from the perspective of normalized information fusion. A GAT first estimates unobserved directed relation weights. ASGC then calibrates target-node in-strengths used by normalization while leaving the preliminary GAT edge estimates unchanged.
@@ -175,12 +184,12 @@ python scripts/reproduce_tables.py \
 Generated files:
 
 ```text
-results/reproduced/tables/table1_paper.csv
-results/reproduced/tables/table1_paper.md
-results/reproduced/tables/table1_paper.tex
-results/reproduced/tables/table2_paper.csv
-results/reproduced/tables/table2_paper.md
-results/reproduced/tables/table2_paper.tex
+results/replay/paper-tables/table1_paper.csv
+results/replay/paper-tables/table1_paper.md
+results/replay/paper-tables/table1_paper.tex
+results/replay/paper-tables/table2_paper.csv
+results/replay/paper-tables/table2_paper.md
+results/replay/paper-tables/table2_paper.tex
 ```
 
 ## Metrics

@@ -1,0 +1,3 @@
+dataset,method,trainable_parameters,epochs,last_pre_update_loss
+synthetic,Direct-Strength,457,150,0.22159633040428162
+synthetic,Direct-Weight,457,150,0.003968632780015469

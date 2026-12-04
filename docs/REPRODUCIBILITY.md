@@ -48,8 +48,9 @@ python scripts/reproduce_tables.py \
     --metr-config configs/metr_la.yaml
 ```
 
-The table script reads only the released result artifacts and writes the paper-formatted Table 1 and Table 2 files under `results/reproduced/tables/`.
+The table script reads only the released result artifacts and writes fresh Table 1 and Table 2 files under `results/replay/paper-tables/` by default. The checked-in reference tables remain under `results/reproduced/tables/`. Use `--output-dir` with a new directory for subsequent runs.
 
 ## Provenance
 
 `docs/RESULT_MANIFEST.md` maps paper-facing tables/figures to source artifacts and SHA-256 digests. The topology-disjoint result directory also contains its own `SHA256SUMS.txt`, `protocol_manifest.json`, and `validation_audit.json`.
+

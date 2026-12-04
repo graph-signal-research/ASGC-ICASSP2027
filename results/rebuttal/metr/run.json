@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "run_rebuttal.py",
+    "metr",
+    "--out",
+    "results/rebuttal/metr"
+  ],
+  "config": {
+    "seed": 2026120201,
+    "ratios": [
+      0.4,
+      0.7
+    ],
+    "direct_hidden": {
+      "synthetic": 8,
+      "METR-LA": 30
+    },
+    "direct_epochs": 150,
+    "direct_lr": 0.005,
+    "direct_weight_decay": 0.0001,
+    "low_rank": 3,
+    "low_rank_steps": 60,
+    "low_rank_shrinkage": 0.1,
+    "scale_nodes": [
+      10,
+      20,
+      40,
+      80
+    ],
+    "scale_replicates_per_profile": 2,
+    "scale_gat_epochs": 60,
+    "scale_timing_warmup": 2,
+    "scale_timing_repetitions": 10,
+    "bootstrap": 5000,
+    "threads": 1
+  },
+  "config_sha256": "dadb23251a951189212713ddfaa1484fa2f51562cf4376cd98aac39dfbd0868a",
+  "python": "3.9.25",
+  "torch": "2.8.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "2.3.3",
+  "sklearn": "1.6.1"
+}

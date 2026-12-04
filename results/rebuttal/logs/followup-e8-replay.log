@@ -1,0 +1,4 @@
+E8 fixture counts Counter({('Uniform', 0.4): 20, ('Uniform', 0.55): 20, ('Uniform', 0.7): 20, ('Target-biased', 0.4): 20, ('Target-biased', 0.55): 20, ('Target-biased', 0.7): 20, ('Block', 0.4): 20, ('Block', 0.55): 20, ('Block', 0.7): 20})
+E_c maximum frozen replay difference 1.3322676295501878e-14
+E_w maximum frozen replay difference 2.914335439641036e-16
+E_x maximum frozen replay difference 1.4224732503009818e-16

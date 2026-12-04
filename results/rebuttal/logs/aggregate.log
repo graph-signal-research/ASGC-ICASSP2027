@@ -1,0 +1,9 @@
+         method            projection      E_w      E_x
+  AggregateFull historical-graph-wide 0.068905 0.004431
+  AggregateFull       paper-node-wise 0.068895 0.004429
+       BiasOnly historical-graph-wide 0.081217 0.005469
+       BiasOnly       paper-node-wise 0.081345 0.005454
+historical-four historical-graph-wide 0.071538 0.004963
+historical-four       paper-node-wise 0.071676 0.004973
+    paper-three historical-graph-wide 0.081738 0.005490
+    paper-three       paper-node-wise 0.081778 0.005491
