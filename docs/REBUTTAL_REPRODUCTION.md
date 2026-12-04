@@ -1,6 +1,12 @@
-# Supplementary experiment index and reproduction
+# Reproducibility Guide
 
-The release preserves the submission files and includes supplement-only inputs under `data/rebuttal_synthetic/` and experiment outputs under `results/rebuttal/`. The supplementary release checksum manifest is `RELEASE_SHA256SUMS.txt`. The original `SHA256SUMS.txt` records the submission snapshot. The README, reproduction guide, and four original runner scripts have release-only documentation or output-path changes. Verify their original hashes against the pinned commit.
+*Aggregation-Aware Strength-Guided Calibration for Information Fusion over Incomplete Directed Graphs*
+
+This guide describes the experimental inputs, software dependencies, and procedures for reproducing the supplementary experiments. It distinguishes statistical verification of the reported results from reproduction using the provided graph completion estimates and regeneration of the original experimental inputs. The [supplementary experimental analysis](../REBUTTAL_EXPERIMENTS.md) explains the evaluation protocols and presents the detailed results.
+
+## Experiment index
+
+The following table identifies the implementation and corresponding result directory for each experiment. The experiment identifiers follow the numbering in the [response to reviewers](../REBUTTAL.md).
 
 | Experiment | Entry point or command argument | Primary data |
 |---|---|---|
@@ -11,7 +17,25 @@ The release preserves the submission files and includes supplement-only inputs u
 | E5–E9 | `scripts.run_rebuttal_followup` | `results/rebuttal/followup/` |
 | Saved-statistic recalculation | `scripts.audit_rebuttal_results` | The files above and the synthetic input snapshots |
 
-Use `environment.yml` or `requirements.txt` for the original paper environment. For the supplementary environment, create a separate Python 3.9 virtual environment and install `python -m pip install -r requirements-rebuttal.txt` (CPU wheel). The supplementary runs used Python 3.9.25, NumPy 1.26.4, pandas 2.3.3, scikit-learn 1.6.1 and PyTorch 2.8.0 CPU. METR-LA loading used PyTables 3.9.2. Use matching package versions for numerically closest replay. Results for different backends can vary. The YAML files record seeds, optimization parameters and stage-specific budgets.
+## Software environment
+
+Use a separate Python 3.9 virtual environment for the supplementary experiments. The original paper and supplementary experiments have separate dependency specifications:
+
+- [Original paper environment (Conda)](../environment.yml)
+- [Original paper dependencies (pip)](../requirements.txt)
+- [Supplementary experiment dependencies](../requirements-rebuttal.txt)
+
+Install the supplementary dependencies from the repository root (CPU wheel):
+
+```bash
+python -m pip install -r requirements-rebuttal.txt
+```
+
+The supplementary experiments used Python 3.9.25, NumPy 1.26.4, pandas 2.3.3, scikit-learn 1.6.1, and PyTorch 2.8.0 (CPU). METR-LA loading used PyTables 3.9.2. Matching these versions facilitates close numerical reproduction; results may vary with different computational backends. The configuration files in [configs/](../configs/) specify random seeds, optimization parameters, and stage-specific training budgets.
+
+## Reproduction commands
+
+Run the following commands from the repository root after installing the appropriate dependencies and preparing the inputs described below. The first two commands verify the reported statistics and run the unit tests. Subsequent commands reproduce the relevant experiments, including a short synthetic execution check. The synthetic entry points use the included input snapshots and do not require METR-LA data.
 
 ```text
 python -m scripts.audit_rebuttal_results
@@ -27,16 +51,56 @@ python -m scripts.run_rebuttal_followup --dataset metr --out results/rebuttal/re
 python -m scripts.run_rebuttal scale --out results/rebuttal/replay-scale
 ```
 
-Run commands from the repository root. Use fresh output paths to preserve evidence. Set OMP_NUM_THREADS and OPENBLAS_NUM_THREADS to 1 for matching CPU runs. The follow-up reads the deposited E1/E2 comparison rows for historical controls. It uses the new output directory for results. All runners reject existing output directories. Original paper table, figure and synthetic replay outputs default to separate directories under `results/replay/`. The supplementary synthetic entry uses only included fixtures and does not require METR-LA.
+Use a new output directory for each rerun; the runners reject existing output directories to preserve the reported results. Original paper table, figure, and synthetic reproduction outputs default to the results/replay/ directory. The follow-up experiments use the deposited E1 and E2 comparison results for their historical controls and write new results to the specified directory. For comparable CPU timing, set the OMP_NUM_THREADS and OPENBLAS_NUM_THREADS environment variables to 1.
 
-### Input provenance and limits
+## Experimental inputs and reproduction scope
 
-- `table1_inputs.npz` contains the 20 historical development and 20 sealed synthetic graphs, visible masks, preprocessed signal arrays and frozen GAT completions. `structured_inputs.npz` contains 180 synthetic robustness graph/mask combinations and corresponding completions. These numeric snapshots support replay from the completion stage. They include complete synthetic references for development supervision and metrics. Test hidden entries are excluded from predictor inputs. The archived upstream GAT training project is needed to regenerate these historical predictions from scratch.
-- `historical_aggregate_basic.csv` records the historical four-feature held-out values. `frozen_incoming_ridge_model.npz` records the fitted synthetic calibrator checked during replay. Files in these archives are numeric arrays and experiment identifiers, without serialized Python objects.
-- Prepare METR-LA inputs using [the data instructions](DATA.md). By default they go under `data/METR-LA/`. To use another directory, set the `ASGC_METR_DATA` environment variable. The archive provides derived missing-edge GAT predictions and masks, with observed values restored from the separately prepared data at load time. Raw traffic measurements and graph input files must be obtained separately. METR-LA reruns without prediction caches can incur GAT fitting cost.
-- Numerical E3 evidence and the generator protocol are included. Regenerating E3 graphs and producing fresh timings requires the historical `GDM_Experimental_Code_V1.2.5-B-R1_Clean_V4` generator checkout. Set `ASGC_LEGACY_GDM` to that checkout. If an archive copy is needed, request it through the anonymous correspondence channel associated with the submission. E3 timing is machine dependent. All other saved-statistic checks use the files shipped here. Full historical GAT retraining and E3 generation are outside the self-contained reproduction scope.
+### Synthetic graphs
 
-The original article figures, table artifacts, frozen calibrators and results are preserved. The [supplementary appendix](../REBUTTAL.md) gives the AggregateBasic label correction and records mixed or adverse results.
+The provided numerical snapshots support reproduction from the graph completion stage. Complete reference quantities are included for development supervision and evaluation metrics; test hidden entries are excluded from predictor inputs. The principal inputs in the [synthetic input directory](../data/rebuttal_synthetic/) are:
 
+| File | Contents |
+|---|---|
+| table1_inputs.npz | 20 historical development and 20 held-out test graphs, observation masks, preprocessed node signals, and original GAT completion estimates. |
+| structured_inputs.npz | 180 synthetic robustness graph–mask combinations and their corresponding completion estimates. |
+| historical_aggregate_basic.csv | Held-out results of the historical four-feature AggregateBasic implementation. |
+| frozen_incoming_ridge_model.npz | The fitted synthetic in-strength calibrator used for verification. |
 
+These archives contain numerical arrays and experiment identifiers without serialized Python objects. Regenerating the historical GAT estimates from the original graph inputs requires the archived upstream GAT training project.
 
+### METR-LA
+
+Prepare the raw traffic measurements and graph input files using the [data preparation instructions](DATA.md). The default data directory is:
+
+```text
+data/METR-LA/
+```
+
+To use a different directory, set the ASGC_METR_DATA environment variable. The repository provides derived missing-edge GAT predictions and observation masks; observed values are restored from the separately prepared data when loading the inputs. Complete METR-LA reproduction therefore requires the original data, and reruns without the prediction caches may require additional GAT training.
+
+### Graph-size scalability (E3)
+
+The repository includes the E3 numerical results and graph generation protocol. Regeneration of the E3 graphs and fresh timing measurements requires the historical generator checkout:
+
+```text
+GDM_Experimental_Code_V1.2.5-B-R1_Clean_V4
+```
+
+Set the ASGC_LEGACY_GDM environment variable to the location of that checkout. If an archive copy is needed, it may be requested through the anonymous correspondence channel associated with the submission. Timing results depend on the hardware and software environment.
+
+In summary, the reported supplementary statistics can be verified using the deposited numerical results. Synthetic reproduction from the graph completion stage is supported by the included inputs. Full historical GAT retraining and regeneration of E3 inputs require the historical projects, and complete METR-LA reproduction requires separately obtained data.
+
+## Data and result provenance
+
+The original article figures, table artifacts, fitted calibrators, and experimental results are preserved. The [feature-ablation clarification](../REBUTTAL_EXPERIMENTS.md) documents the AggregateBasic definition and the corresponding comparative results. The supplementary inputs, detailed outputs, and verification manifests are organized as follows:
+
+| Repository item | Purpose |
+|---|---|
+| [data/rebuttal_synthetic/](../data/rebuttal_synthetic/) | Supplementary synthetic inputs and graph completion estimates. |
+| [results/rebuttal/](../results/rebuttal/) | Detailed experimental outputs and statistical results. |
+| [RELEASE_SHA256SUMS.txt](../RELEASE_SHA256SUMS.txt) | Checksums for the supplementary release. |
+| [SHA256SUMS.txt](../SHA256SUMS.txt) | Checksums for the original submission snapshot. |
+
+The README, reproduction guide, and four original experiment runners include documentation or output-path adjustments for the supplementary release. The original checksums for these files refer to the original submission commit identified below, rather than their updated release versions.
+
+- b240974853719fe3a8b4e03863081898f3ce6ab0
