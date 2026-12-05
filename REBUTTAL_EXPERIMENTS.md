@@ -14,7 +14,11 @@ Evaluation uses absolute errors in in-strength ($E_c$), normalized fusion weight
 
 ## E1 and E2. Direct prediction and calibration across graph completion methods
 
+The corresponding results are reported in Tables A5–A6 and A13–A14; Table A1 defines the comparison methods.
+
 E1 examines whether graph-derived structural statistics provide an effective representation for estimating fusion weights, while E2 investigates whether strength-guided calibration can improve fusion when applied to low-rank graph completion. The following methods distinguish the contributions of the initial graph estimate, the feature representation, and the calibration formulation.
+
+**Table A1. Definitions of comparison methods.**
 
 | Method | Definition |
 |---|---|
@@ -36,6 +40,8 @@ Across the four dataset–observation-ratio settings, ASGC achieves lower mean f
 
 ## E3 and E4. Graph-size scalability and deterministic error bounds
 
+Tables A3 and A4 report the graph-size and deterministic-bound analyses, respectively.
+
 E3 evaluates calibration across graph sizes of 10, 20, 40, and 80 nodes. At each size, independent development and test graphs are generated using the original graph and signal families, with two replicates of each of the five signal profiles and masks at both observation ratios. Development and test graphs have the same number of nodes. The common DenseGAT protocol uses 24-dimensional signal descriptors and a maximum of 60 training epochs. The 10-node condition thus follows the E3 protocol, which is distinct from the original Table 1 experiment. End-to-end evaluation time includes test data preparation, GAT fitting and inference, calibration, and metric calculation; offline ridge fitting is excluded from this timed path. Calibration time covers feature extraction, regression, and projection, with two warm-up runs and ten timed repetitions per scenario. The reported calibration time is the mean of the scenario-level medians measured on a single-threaded CPU.
 
 The results show lower mean fusion error in seven of eight graph-size and observation-ratio settings, with a small increase in the 10-node, 70% condition. For 80-node synthetic graphs, calibration reduces mean fusion error by 49.3% and 56.1% at the two observation ratios, while taking approximately 2.63 ms on average. These results demonstrate that the fusion benefits of strength-guided calibration extend to larger graphs within the investigated synthetic setting.
@@ -48,11 +54,15 @@ E4 examines the relationship between deterministic bounds and realized errors us
 
 ### E5. Comparison with direct predictors
 
+Tables A7–A9 and A15–A17 report prediction accuracy, training configurations, and variation across initializations.
+
 E5 strengthens the direct-prediction comparison by evaluating three predefined initializations (2026120211–2026120213) and three configurations for each dataset and direct GNN objective in four graph-grouped development folds. Model selection minimizes the mean held-out fusion-weight error ($E_w$), averaged across graphs and initializations. With the selected configuration, all three initializations are fitted on the full development set and evaluated on the independent test graphs. Visible-Ridge additionally examines direct strength estimation from signal descriptors and observed incoming and outgoing sums and counts. It uses development-fitted standardization, a ridge penalty of 1, and the strength projection, with 29 parameters for synthetic graphs and 17 for METR-LA. All model and initialization choices are determined independently of test performance. The accompanying tables report the final training configurations and results; the CSV files also provide each candidate's validation score.
 
 ASGC reduces mean fusion error by 25.6%–65.7% relative to the tested direct GNNs across the four dataset–observation-ratio settings. Visible-Ridge likewise has higher mean fusion error than ASGC in all four settings, although the paired intervals for this comparison include zero. In conjunction with the feature-matched comparison in E1, these results support the use of graph-derived structural information for downstream fusion while retaining the completed adjacency.
 
 ### E6. Calibration with limited reference data
+
+Tables A10 and A18 report results across reference-data fractions.
 
 E6 investigates the amount of complete reference information needed to estimate the calibration model. Calibration uses 25%, 50%, 75%, or 100% of the development graphs, with the test graphs and completed adjacencies held constant. Synthetic subsets contain 5, 10, 15, or 20 graphs, while METR-LA subsets contain 1, 2, 3, or 4 sensor groups, corresponding to 4, 8, 12, or 16 development scenarios. All subsets are evaluated when at most 12 exist; otherwise, 12 distinct subsets are selected using predefined random seeds. The reported standard deviation measures variation across subsets at a given fraction, with a single fit at 100%.
 
@@ -60,11 +70,15 @@ For METR-LA, using a single reference development graph yields mean fusion-error
 
 ### E7. Applicability across graph completion methods
 
+Tables A11 and A19 report the corresponding calibration results.
+
 E7 evaluates the same strength-guided calibration principle across GAT, low-rank, NodeMean, and GlobalMean completions. GlobalMean+ASGC and NodeMean+ASGC each use a calibration model fitted to their corresponding development completions. The GAT and low-rank comparisons use the estimates from E1 and E2, respectively. This design isolates the effect of refining in-strength while preserving each method's edge predictions.
 
 Mean fusion error decreases in 14 of the 16 settings, with improvements in all four conditions for GAT, low-rank, and NodeMean completion. For GlobalMean, calibration improves fusion at 40% observation but increases mean fusion error at 70% on both datasets. The results demonstrate the applicability of aggregation-aware calibration across different families of graph completion methods, while the variation across settings illustrates the influence of the initial structural estimates on the resulting fusion performance.
 
 ### E8. Transfer across missingness patterns
+
+Table A21 reports results across the three missingness patterns.
 
 E8 investigates performance under uniform, target-biased, and block missingness at observation ratios of 40%, 55%, and 70%, using the original 20 robustness graphs. Target-biased deletion weights each target by its reference in-strength plus a small offset. Block deletion assigns weight four to incoming edges at three randomly selected targets and weight one elsewhere. All comparisons use the same 180 original test masks and GAT predictions. The direct predictors use their E5 synthetic configurations and three initializations under two training regimes: development masks drawn from the same missingness pattern as the test masks, or exclusively uniform development masks. The original Raw-GAT estimates and ASGC calibration fitted under uniform development missingness remain fixed across these comparisons.
 
@@ -72,9 +86,13 @@ ASGC attains lower mean fusion error than both tested direct predictors in all n
 
 ### E9. Regularization sensitivity
 
+Tables A12 and A20 report development-set regularization sensitivity.
+
 E9 evaluates ridge penalties of 0.01, 0.1, 1, 10, 100, 1000, and 10000 using graph-grouped development folds, with feature standardization fitted independently within each fold. The minimum mean development fusion-weight error occurs at the penalties adopted in the original experiments (1 for synthetic data and 100 for METR-LA), whereas the METR-LA mean development fusion error is minimized at 10. All test configurations remain unchanged. This analysis substantiates the development-set selection of the regularization parameter for fusion-weight estimation and illustrates the distinction between optimizing fusion weights and the resulting fused signals.
 
 ## Feature ablation and signal profiles
+
+Table A2 reports the feature ablation.
 
 The AggregateBasic comparison clarifies the feature definition used in the original ablation. The historical implementation uses four statistics: observed incoming mass, predicted missing incoming mass, observed count, and missing count. The archived label instead lists preliminary in-strength and the two mass terms. Under identical five-fold validation and the historical whole-graph projection, the four-feature implementation reproduces $E_w=0.071538$, compared with $0.081738$ for the labeled three-feature formulation. Using the node-wise feasible projection of the submitted main method, the respective values are $0.071676$ and $0.081778$. Under this common projection, the complete eight-feature representation achieves the lowest mean fusion-weight and fused signal errors in the ablation table. These comparisons support the contribution of the full feature representation to fusion estimation. The original AggregateBasic row corresponds to the four-feature implementation with whole-graph projection; the submitted main method and its original experimental results are unchanged.
 
@@ -92,13 +110,15 @@ The [Reproducibility Guide](docs/REBUTTAL_REPRODUCTION.md) specifies the experim
 
 - b240974853719fe3a8b4e03863081898f3ce6ab0
 
-The tables below present the complete aggregate results. Their accompanying CSV links provide full-precision aggregate values and, where applicable, descriptive standard deviations, model training budgets, and paired contrasts with confidence intervals and p-values. Full-precision per-scenario results are also available in the corresponding results directories. Boldface identifies the lowest mean fusion error within each E1 or E5 dataset–observation-ratio block; it does not denote statistical significance.
+The tables below present the complete aggregate results. Tables A1–A21 provide detailed definitions, metrics, and training information; the corresponding summary results appear in Tables S1–S10 of the [response to reviewers](REBUTTAL.md). Their accompanying CSV links provide full-precision aggregate values and, where applicable, descriptive standard deviations, model training budgets, and paired contrasts with confidence intervals and p-values. Full-precision per-scenario results are also available in the corresponding results directories. Boldface identifies the lowest mean fusion error within each E1 or E5 dataset–observation-ratio block; it does not denote statistical significance.
 
 ## Detailed experimental tables
 
 ### Feature ablation: AggregateBasic and AggregateFull
 
 [Full-precision results (CSV)](results/rebuttal/aggregate/aggregate_basic_summary.csv)
+
+**Table A2. Feature ablation: AggregateBasic and AggregateFull.**
 
 | method | projection | E_w | E_x |
 |---|---|---|---|
@@ -114,6 +134,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E3. Graph-size scalability and computational time
 
 [Full-precision results (CSV)](results/rebuttal/scale/e3_scale_summary.csv)
+
+**Table A3. E3. Graph-size scalability and computational time.**
 
 | nodes | candidates | ratio | method | E_c | E_w | E_x | edge_mae | gat_seconds | calibration_seconds | full_seconds | feature_traced_peak_bytes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -138,6 +160,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/bounds/e4_bound_summary.csv)
 
+**Table A4. E4. Deterministic bounds and realized errors.**
+
 | bound | error | scenarios | tighter | error_lower | both | bound_only | error_only | neither | mean_bound_delta | mean_error_delta |
 |---|---|---|---|---|---|---|---|---|---|---|
 | B_w | E_w | 20 | 16 | 16 | 16 | 0 | 0 | 4 | -0.029161714 | -0.010786717 |
@@ -146,6 +170,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E1. Direct prediction (synthetic graphs)
 
 [Full-precision results (CSV)](results/rebuttal/synthetic/e1_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/synthetic/e1_paired.csv) · [Scenario-level SD](results/rebuttal/synthetic/e1_sd.csv)
+
+**Table A5. E1. Direct prediction (synthetic graphs).**
 
 | dataset | ratio | method | E_c | E_w | E_x | edge_mae |
 |---|---|---|---|---|---|---|
@@ -168,6 +194,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/synthetic/e2_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/synthetic/e2_paired.csv) · [Scenario-level SD](results/rebuttal/synthetic/e2_sd.csv)
 
+**Table A6. E2. Low-rank graph completion (synthetic graphs).**
+
 | dataset | ratio | method | E_c | E_w | E_x | edge_mae |
 |---|---|---|---|---|---|---|
 | synthetic | 0.4 | LowRank | 13.218629 | 0.19920729 | 0.010105699 | 0.29905196 |
@@ -178,6 +206,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E5. Prediction accuracy (synthetic graphs)
 
 [Full-precision results (CSV)](results/rebuttal/followup/synthetic/e5_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/followup/synthetic/e5_paired.csv)
+
+**Table A7. E5. Prediction accuracy (synthetic graphs).**
 
 | dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -196,6 +226,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/followup/synthetic/e5_budget.csv)
 
+**Table A8. E5. Training configurations and computational time (synthetic graphs).**
+
 | dataset | method | seed | candidate | parameters | seconds | train_loss | direct_hidden | direct_epochs | direct_lr |
 |---|---|---|---|---|---|---|---|---|---|
 | synthetic | Direct-Strength | 2.0261202e+09 | 0 | 457 | 1.531071 | 0.28055614 | 8 | 80 | 0.005 |
@@ -210,6 +242,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/followup/synthetic/e5_seed_sd.csv)
 
+**Table A9. E5. Variation across initializations (synthetic graphs).**
+
 | dataset | ratio | method | E_c | E_w | E_x |
 |---|---|---|---|---|---|
 | synthetic | 0.4 | Direct-Strength | 0.10962038 | 0.0015097089 | 0.00054000679 |
@@ -222,6 +256,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E6. Reference-data sensitivity (synthetic graphs)
 
 [Full-precision results (CSV)](results/rebuttal/followup/synthetic/e6_summary.csv)
+
+**Table A10. E6. Reference-data sensitivity (synthetic graphs).**
 
 | dataset | fraction | ratio | E_w_mean | E_w_std | E_x_mean | E_x_std |
 |---|---|---|---|---|---|---|
@@ -237,6 +273,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E7. Calibration across graph completion methods (synthetic graphs)
 
 [Full-precision results (CSV)](results/rebuttal/followup/synthetic/e7_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/followup/synthetic/e7_paired.csv)
+
+**Table A11. E7. Calibration across graph completion methods (synthetic graphs).**
 
 | dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -261,6 +299,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/followup/synthetic/e9_summary.csv)
 
+**Table A12. E9. Regularization sensitivity on development graphs (synthetic graphs).**
+
 | dataset | alpha | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|
 | synthetic | 0.01 | 3.3931241 | 1.2689354 | 0.068221375 | 0.027689157 | 0.0046213583 | 0.0035658597 | 0.16273639 | 0.020048819 |
@@ -274,6 +314,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E1. Direct prediction (METR-LA)
 
 [Full-precision results (CSV)](results/rebuttal/metr/e1_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/metr/e1_paired.csv) · [Scenario-level SD](results/rebuttal/metr/e1_sd.csv)
+
+**Table A13. E1. Direct prediction (METR-LA).**
 
 | dataset | ratio | method | E_c | E_w | E_x | edge_mae |
 |---|---|---|---|---|---|---|
@@ -296,6 +338,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/metr/e2_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/metr/e2_paired.csv) · [Scenario-level SD](results/rebuttal/metr/e2_sd.csv)
 
+**Table A14. E2. Low-rank graph completion (METR-LA).**
+
 | dataset | ratio | method | E_c | E_w | E_x | edge_mae |
 |---|---|---|---|---|---|---|
 | METR-LA | 0.4 | LowRank | 18.503788 | 0.56401386 | 3.730616 | 0.13314333 |
@@ -306,6 +350,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E5. Prediction accuracy (METR-LA)
 
 [Full-precision results (CSV)](results/rebuttal/followup/METR-LA/e5_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/followup/METR-LA/e5_paired.csv)
+
+**Table A15. E5. Prediction accuracy (METR-LA).**
 
 | dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -324,6 +370,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/followup/METR-LA/e5_budget.csv)
 
+**Table A16. E5. Training configurations and computational time (METR-LA).**
+
 | dataset | method | seed | candidate | parameters | seconds | train_loss | direct_hidden | direct_epochs | direct_lr |
 |---|---|---|---|---|---|---|---|---|---|
 | METR-LA | Direct-Strength | 2.0261202e+09 | 1 | 3331 | 2.5662053 | 0.5955736 | 30 | 150 | 0.005 |
@@ -338,6 +386,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/followup/METR-LA/e5_seed_sd.csv)
 
+**Table A17. E5. Variation across initializations (METR-LA).**
+
 | dataset | ratio | method | E_c | E_w | E_x |
 |---|---|---|---|---|---|
 | METR-LA | 0.4 | Direct-Strength | 3.3517676 | 0.079821768 | 0.8964218 |
@@ -350,6 +400,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E6. Reference-data sensitivity (METR-LA)
 
 [Full-precision results (CSV)](results/rebuttal/followup/METR-LA/e6_summary.csv)
+
+**Table A18. E6. Reference-data sensitivity (METR-LA).**
 
 | dataset | fraction | ratio | E_w_mean | E_w_std | E_x_mean | E_x_std |
 |---|---|---|---|---|---|---|
@@ -365,6 +417,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E7. Calibration across graph completion methods (METR-LA)
 
 [Full-precision results (CSV)](results/rebuttal/followup/METR-LA/e7_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/followup/METR-LA/e7_paired.csv)
+
+**Table A19. E7. Calibration across graph completion methods (METR-LA).**
 
 | dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -389,6 +443,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 
 [Full-precision results (CSV)](results/rebuttal/followup/METR-LA/e9_summary.csv)
 
+**Table A20. E9. Regularization sensitivity on development graphs (METR-LA).**
+
 | dataset | alpha | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|
 | METR-LA | 0.01 | 12.560408 | 3.2398783 | 0.36000454 | 0.027661942 | 2.5357751 | 1.2203274 | 0.094758243 | 0.033114239 |
@@ -402,6 +458,8 @@ The tables below present the complete aggregate results. Their accompanying CSV 
 ### E8. Transfer across missingness patterns
 
 [Full-precision results (CSV)](results/rebuttal/followup/e8_summary.csv) · [Paired contrasts, confidence intervals and p-values](results/rebuttal/followup/e8_paired.csv)
+
+**Table A21. E8. Transfer across missingness patterns.**
 
 | mechanism | ratio | training | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|---|
