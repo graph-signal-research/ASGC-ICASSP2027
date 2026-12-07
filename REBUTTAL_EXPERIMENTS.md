@@ -122,7 +122,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A2. Feature ablation: AggregateBasic and AggregateFull.**
 
-| method | projection | E_w | E_x |
+| method | projection | $E_w$ | $E_x$ |
 |---|---|---|---|
 | AggregateFull | historical-graph-wide | 0.068904616 | 0.0044308922 |
 | AggregateFull | paper-node-wise | 0.068894705 | 0.0044289125 |
@@ -139,7 +139,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A3. E3. Graph-size scalability and computational time.**
 
-| nodes | candidates | ratio | method | E_c | E_w | E_x | edge_mae | gat_seconds | calibration_seconds | full_seconds | feature_traced_peak_bytes |
+| nodes | candidates | ratio | method | $E_c$ | $E_w$ | $E_x$ | edge_mae | gat_seconds | calibration_seconds | full_seconds | feature_traced_peak_bytes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 10 | 90 | 0.4 | ASGC | 4.190552 | 0.092911294 | 0.0069375809 | 0.15263086 | 0.17075699 | 0.00062239 | 0.19299848 | 5653 |
 | 10 | 90 | 0.4 | Raw-GAT | 4.7471854 | 0.10459923 | 0.0084589581 | 0.15263086 | 0.17075699 | N/A | N/A | N/A |
@@ -166,8 +166,8 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 | bound | error | scenarios | tighter | error_lower | both | bound_only | error_only | neither | mean_bound_delta | mean_error_delta |
 |---|---|---|---|---|---|---|---|---|---|---|
-| B_w | E_w | 20 | 16 | 16 | 16 | 0 | 0 | 4 | -0.029161714 | -0.010786717 |
-| B_x | E_x | 20 | 16 | 16 | 13 | 3 | 3 | 1 | -0.0044858466 | -0.00071885038 |
+| $B_w$ | $E_w$ | 20 | 16 | 16 | 16 | 0 | 0 | 4 | -0.029161714 | -0.010786717 |
+| $B_x$ | $E_x$ | 20 | 16 | 16 | 13 | 3 | 3 | 1 | -0.0044858466 | -0.00071885038 |
 
 ### E1. Direct prediction (synthetic graphs)
 
@@ -175,7 +175,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A5. E1. Direct prediction (synthetic graphs).**
 
-| dataset | ratio | method | E_c | E_w | E_x | edge_mae |
+| dataset | ratio | method | $E_c$ | $E_w$ | $E_x$ | edge_mae |
 |---|---|---|---|---|---|---|
 | synthetic | 0.4 | ASGC | 3.7359112 | 0.082869335 | 0.0057817292 | 0.15633242 |
 | synthetic | 0.4 | Direct-Same-Features | 3.7384925 | 0.082982557 | **0.0057700257** | N/A |
@@ -198,7 +198,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A6. E2. Low-rank graph completion (synthetic graphs).**
 
-| dataset | ratio | method | E_c | E_w | E_x | edge_mae |
+| dataset | ratio | method | $E_c$ | $E_w$ | $E_x$ | edge_mae |
 |---|---|---|---|---|---|---|
 | synthetic | 0.4 | LowRank | 13.218629 | 0.19920729 | 0.010105699 | 0.29905196 |
 | synthetic | 0.4 | LowRank+ASGC | 3.7896253 | 0.083750253 | 0.005586451 | 0.29905196 |
@@ -211,7 +211,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A7. E5. Prediction accuracy (synthetic graphs).**
 
-| dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
+| dataset | ratio | method | $E_{c,\mathrm{mean}}$ | $E_{c,\mathrm{std}}$ | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
 | synthetic | 0.4 | ASGC | 3.7359112 | 0.92567095 | 0.082869335 | 0.02677947 | **0.0057817292** | 0.005778453 | 0.15633242 | 0.020256543 |
 | synthetic | 0.4 | Direct-Strength | 5.0689436 | 1.4326413 | 0.097263832 | 0.029821183 | 0.0086607624 | 0.0070158893 | N/A | N/A |
@@ -246,7 +246,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A9. E5. Variation across initializations (synthetic graphs).**
 
-| dataset | ratio | method | E_c | E_w | E_x |
+| dataset | ratio | method | $E_c$ | $E_w$ | $E_x$ |
 |---|---|---|---|---|---|
 | synthetic | 0.4 | Direct-Strength | 0.10962038 | 0.0015097089 | 0.00054000679 |
 | synthetic | 0.4 | Direct-Weight | N/A | 0.0062383122 | 0.0033778703 |
@@ -261,7 +261,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A10. E6. Reference-data sensitivity (synthetic graphs).**
 
-| dataset | fraction | ratio | E_w_mean | E_w_std | E_x_mean | E_x_std |
+| dataset | fraction | ratio | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ |
 |---|---|---|---|---|---|---|
 | synthetic | 0.25 | 0.4 | 0.087233332 | 0.0025884512 | 0.0062784213 | 0.00037784855 |
 | synthetic | 0.25 | 0.7 | 0.055123722 | 0.0039132743 | 0.00335448 | 0.00046778864 |
@@ -278,7 +278,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A11. E7. Calibration across graph completion methods (synthetic graphs).**
 
-| dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
+| dataset | ratio | method | $E_{c,\mathrm{mean}}$ | $E_{c,\mathrm{std}}$ | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
 | synthetic | 0.4 | ASGC | 3.7359112 | 0.92567095 | 0.082869335 | 0.02677947 | 0.0057817292 | 0.005778453 | 0.15633242 | 0.020256543 |
 | synthetic | 0.4 | GlobalMean | 4.5910493 | 1.0432177 | 0.096039382 | 0.02681844 | 0.0066137598 | 0.0043810667 | 0.15530077 | 0.017460472 |
@@ -303,7 +303,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A12. E9. Regularization sensitivity on development graphs (synthetic graphs).**
 
-| dataset | alpha | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
+| dataset | alpha | $E_{c,\mathrm{mean}}$ | $E_{c,\mathrm{std}}$ | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|
 | synthetic | 0.01 | 3.3931241 | 1.2689354 | 0.068221375 | 0.027689157 | 0.0046213583 | 0.0035658597 | 0.16273639 | 0.020048819 |
 | synthetic | 0.1 | 3.3919823 | 1.2712561 | 0.068190414 | 0.027667705 | 0.0046131966 | 0.0035661869 | 0.16273639 | 0.020048819 |
@@ -319,7 +319,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A13. E1. Direct prediction (METR-LA).**
 
-| dataset | ratio | method | E_c | E_w | E_x | edge_mae |
+| dataset | ratio | method | $E_c$ | $E_w$ | $E_x$ | edge_mae |
 |---|---|---|---|---|---|---|
 | METR-LA | 0.4 | ASGC | 14.852174 | 0.38201331 | 2.9045068 | 0.1004291 |
 | METR-LA | 0.4 | Direct-Same-Features | 14.71112 | 0.37952252 | 2.8064578 | N/A |
@@ -342,7 +342,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A14. E2. Low-rank graph completion (METR-LA).**
 
-| dataset | ratio | method | E_c | E_w | E_x | edge_mae |
+| dataset | ratio | method | $E_c$ | $E_w$ | $E_x$ | edge_mae |
 |---|---|---|---|---|---|---|
 | METR-LA | 0.4 | LowRank | 18.503788 | 0.56401386 | 3.730616 | 0.13314333 |
 | METR-LA | 0.4 | LowRank+ASGC | 14.947528 | 0.39770279 | 2.6157086 | 0.13314333 |
@@ -355,7 +355,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A15. E5. Prediction accuracy (METR-LA).**
 
-| dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
+| dataset | ratio | method | $E_{c,\mathrm{mean}}$ | $E_{c,\mathrm{std}}$ | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
 | METR-LA | 0.4 | ASGC | 14.852174 | 2.0820484 | 0.38201331 | 0.035221819 | **2.9045068** | 0.95900002 | 0.1004291 | 0.029780414 |
 | METR-LA | 0.4 | Direct-Strength | 21.451725 | 4.9339014 | 0.56745677 | 0.053237692 | 6.5055284 | 2.1294935 | N/A | N/A |
@@ -390,7 +390,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A17. E5. Variation across initializations (METR-LA).**
 
-| dataset | ratio | method | E_c | E_w | E_x |
+| dataset | ratio | method | $E_c$ | $E_w$ | $E_x$ |
 |---|---|---|---|---|---|
 | METR-LA | 0.4 | Direct-Strength | 3.3517676 | 0.079821768 | 0.8964218 |
 | METR-LA | 0.4 | Direct-Weight | N/A | 0.01757408 | 0.44370233 |
@@ -405,7 +405,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A18. E6. Reference-data sensitivity (METR-LA).**
 
-| dataset | fraction | ratio | E_w_mean | E_w_std | E_x_mean | E_x_std |
+| dataset | fraction | ratio | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ |
 |---|---|---|---|---|---|---|
 | METR-LA | 0.25 | 0.4 | 0.38901453 | 0.014546091 | 3.0364702 | 0.21748934 |
 | METR-LA | 0.25 | 0.7 | 0.25996813 | 0.0066724893 | 2.0289326 | 0.17734917 |
@@ -422,7 +422,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A19. E7. Calibration across graph completion methods (METR-LA).**
 
-| dataset | ratio | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
+| dataset | ratio | method | $E_{c,\mathrm{mean}}$ | $E_{c,\mathrm{std}}$ | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|
 | METR-LA | 0.4 | ASGC | 14.852174 | 2.0820484 | 0.38201331 | 0.035221819 | 2.9045068 | 0.95900002 | 0.1004291 | 0.029780414 |
 | METR-LA | 0.4 | GlobalMean | 14.127613 | 1.9327377 | 0.37301497 | 0.05136321 | 2.6413857 | 0.56141956 | 0.14901368 | 0.025407838 |
@@ -447,7 +447,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A20. E9. Regularization sensitivity on development graphs (METR-LA).**
 
-| dataset | alpha | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
+| dataset | alpha | $E_{c,\mathrm{mean}}$ | $E_{c,\mathrm{std}}$ | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|
 | METR-LA | 0.01 | 12.560408 | 3.2398783 | 0.36000454 | 0.027661942 | 2.5357751 | 1.2203274 | 0.094758243 | 0.033114239 |
 | METR-LA | 0.1 | 12.555614 | 3.2336973 | 0.35986021 | 0.027875655 | 2.5343223 | 1.219826 | 0.094758243 | 0.033114239 |
@@ -463,7 +463,7 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 
 **Table A21. E8. Transfer across missingness patterns.**
 
-| mechanism | ratio | training | method | E_c_mean | E_c_std | E_w_mean | E_w_std | E_x_mean | E_x_std | edge_mae_mean | edge_mae_std |
+| mechanism | ratio | training | method | $E_{c,\mathrm{mean}}$ | $E_{c,\mathrm{std}}$ | $E_{w,\mathrm{mean}}$ | $E_{w,\mathrm{std}}$ | $E_{x,\mathrm{mean}}$ | $E_{x,\mathrm{std}}$ | edge_mae_mean | edge_mae_std |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Block | 0.4 | matched-mechanism | Direct-Strength | 5.7393922 | 1.184122 | 0.12159311 | 0.034569454 | 0.0068800385 | 0.00350892 | N/A | N/A |
 | Block | 0.4 | matched-mechanism | Direct-Weight | N/A | N/A | 0.13407061 | 0.032878884 | 0.010034597 | 0.0063961881 | N/A | N/A |

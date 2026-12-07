@@ -74,7 +74,7 @@ We will disclose AI assistance in the final manuscript, specifying the tools, pu
 
 ### Review complaint
 
-Although Reviewer 3B7A acknowledges moderate novelty and only minor, correctable technical issues, the scores are clearly too low given these comments. This inconsistency and several comments overlooking existing explanations suggest the manuscript was not carefully reviewed. We strongly suspect Review 3B7A was written by an LLM.
+Reviewer 3B7A acknowledges moderate novelty and minor, correctable technical issues, yet assigns disproportionately low scores. Several comments overlook existing explanations, suggesting the manuscript was not carefully reviewed. We strongly suspect LLM authorship. We ask the AC to downweight or disregard this review.
 
 ### Conclusion
 
@@ -123,7 +123,7 @@ Detailed metrics: [Tables A6 and A14](REBUTTAL_EXPERIMENTS.md).
 
 **Table S2. In-strength and fusion-weight errors for low-rank graph completion before and after calibration (E2).**
 
-| Dataset | Observed | E_c before → after | E_w before → after | Edge MAE |
+| Dataset | Observed | $E_c$ before → after | $E_w$ before → after | Edge MAE |
 | --- | --- | --- | --- | --- |
 | Synthetic | 40% | 13.2186 → 3.78963 | 0.199207 → 0.0837503 | 0.299052 |
 | Synthetic | 70% | 5.94258 → 2.48195 | 0.111434 → 0.0514037 | 0.269393 |
@@ -144,7 +144,7 @@ Detailed metrics: [Table A3](REBUTTAL_EXPERIMENTS.md).
 
 **Table S3. Fusion error and calibration time across synthetic graph sizes (E3).**
 
-| Nodes | Observed | Raw-GAT E_x | ASGC E_x | Reduction | Calibration (ms) |
+| Nodes | Observed | Raw-GAT $E_x$ | ASGC $E_x$ | Reduction | Calibration (ms) |
 | --- | --- | --- | --- | --- | --- |
 | 10 | 40% | 0.00845896 | 0.00693758 | 18.0% | 0.62 |
 | 10 | 70% | 0.0043413 | 0.00449643 | -3.6% | 0.64 |
@@ -171,8 +171,8 @@ Detailed metrics: [Table A4](REBUTTAL_EXPERIMENTS.md).
 
 | Metric | Scenarios | Bound lower | Error lower | Both lower | Bound only | Error only | Neither |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| E_w | 20 | 16 | 16 | 16 | 0 | 0 | 4 |
-| E_x | 20 | 16 | 16 | 13 | 3 | 3 | 1 |
+| $E_w$ | 20 | 16 | 16 | 16 | 0 | 0 | 4 |
+| $E_x$ | 20 | 16 | 16 | 13 | 3 | 3 | 1 |
 
 [Summary](results/rebuttal/bounds/e4_bound_summary.csv) · [Per-scenario results](results/rebuttal/bounds/e4_bound_scenarios.csv)
 
@@ -209,7 +209,7 @@ Detailed metrics: [Tables A10 and A18](REBUTTAL_EXPERIMENTS.md).
 
 **Table S6. Mean fused signal error across reference-data fractions (E6).**
 
-| Dataset | Dev graphs | Fraction | 40% E_x | 70% E_x |
+| Dataset | Dev graphs | Fraction | 40% $E_x$ | 70% $E_x$ |
 | --- | --- | --- | --- | --- |
 | Synthetic | 5 | 25% | 0.00627842 | 0.00335448 |
 | Synthetic | 10 | 50% | 0.005849 | 0.00290566 |
@@ -236,7 +236,7 @@ Detailed metrics: [Tables A11 and A19](REBUTTAL_EXPERIMENTS.md).
 
 **Table S7. Fusion error before and after calibration across graph completion methods (E7).**
 
-| Dataset | Completion | 40% E_x before → after | Reduction | 70% E_x before → after | Reduction |
+| Dataset | Completion | 40% $E_x$ before → after | Reduction | 70% $E_x$ before → after | Reduction |
 | --- | --- | --- | --- | --- | --- |
 | Synthetic | Raw-GAT | 0.00694033 → 0.00578173 | 16.7% | 0.00314644 → 0.00285298 | 9.3% |
 | Synthetic | LowRank | 0.0101057 → 0.00558645 | 44.7% | 0.00745886 → 0.00290848 | 61.0% |
@@ -259,7 +259,7 @@ Detailed metrics: [Table A21](REBUTTAL_EXPERIMENTS.md).
 
 **Table S8. Mean fused signal error under structured missingness patterns (E8).**
 
-| Mechanism | Observed | Raw-GAT E_x | ASGC E_x | Matched strength | Matched weight | Transfer strength | Transfer weight |
+| Mechanism | Observed | Raw-GAT $E_x$ | ASGC $E_x$ | Matched strength | Matched weight | Transfer strength | Transfer weight |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Uniform | 40% | 0.00613321 | 0.00540281 | 0.00617716 | 0.0113678 | 0.00617716 | 0.0113678 |
 | Uniform | 55% | 0.00513888 | 0.00450218 | 0.00504774 | 0.00895004 | 0.00504774 | 0.00895004 |
@@ -283,7 +283,7 @@ Detailed metrics: [Tables A12 and A20](REBUTTAL_EXPERIMENTS.md).
 
 **Table S9. Development-set regularization sensitivity (E9).**
 
-| λ | Synthetic E_w | Synthetic E_x | METR-LA E_w | METR-LA E_x |
+| $\lambda$ | Synthetic $E_w$ | Synthetic $E_x$ | METR-LA $E_w$ | METR-LA $E_x$ |
 | --- | --- | --- | --- | --- |
 | 0.01 | 0.0682214 | 0.00462136 | 0.360005 | 2.53578 |
 | 0.1 | 0.0681904 | 0.0046132 | 0.35986 | 2.53432 |
@@ -307,7 +307,7 @@ Detailed metrics: [Table A2](REBUTTAL_EXPERIMENTS.md).
 
 **Table S10. Feature ablation under a common node-wise projection, with the original AggregateBasic result for reference.**
 
-| Method | Projection | E_w | E_x |
+| Method | Projection | $E_w$ | $E_x$ |
 | --- | --- | --- | --- |
 | AggregateFull | paper-node-wise | 0.0688947 | 0.00442891 |
 | BiasOnly | paper-node-wise | 0.0813446 | 0.00545375 |
