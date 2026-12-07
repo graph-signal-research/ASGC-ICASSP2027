@@ -93,7 +93,7 @@ def metr_la_table(config: dict) -> pd.DataFrame:
 def synthetic_markdown(table: pd.DataFrame) -> str:
     """Format Table 1 as Markdown."""
     lines = [
-        '| Method | Edge MAE | $E_c$ | $E_w$ | $E_x$ |',
+        '| Method | Edge MAE | E<sub>c</sub> | E<sub>w</sub> | E<sub>x</sub> |',
         '|---|---:|---:|---:|---:|',
     ]
     for _, row in table.iterrows():
@@ -118,7 +118,7 @@ def synthetic_markdown(table: pd.DataFrame) -> str:
 def metr_la_markdown(table: pd.DataFrame) -> str:
     """Format paper Table 2 as Markdown."""
     lines = [
-        '| Obs. | Method | $E_c$ | $E_w$ | $E_{x,2}^{\\mathrm{METR}}$ |',
+        '| Obs. | Method | E<sub>c</sub> | E<sub>w</sub> | E<sub>x,2</sub><sup>METR</sup> |',
         '|---:|---|---:|---:|---:|',
     ]
     for _, row in table.iterrows():
@@ -139,8 +139,8 @@ def metr_la_markdown(table: pd.DataFrame) -> str:
             '',
             '* Exact two-sided graph-level paired sign-flip p < 0.05 after '
             'averaging two masks within each test graph.',
-            '$E_{x,2}^{\\mathrm{METR}}$ is the mean per-window temporal '
-            '$\\ell_2$ fused-signal deviation.',
+            'E<sub>x,2</sub><sup>METR</sup> is the mean per-window temporal '
+            'ℓ<sub>2</sub> fused-signal deviation.',
         ]
     )
     return '\n'.join(lines) + '\n'

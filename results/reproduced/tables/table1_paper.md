@@ -1,4 +1,4 @@
-| Method | Edge MAE | $E_c$ | $E_w$ | $E_x$ |
+| Method | Edge MAE | E<sub>c</sub> | E<sub>w</sub> | E<sub>x</sub> |
 |---|---:|---:|---:|---:|
 | Raw-GAT | 0.1531 | 3.7426 | 0.0777 | 0.0050 |
 | GlobalMean | 0.1497 | 3.6541 | 0.0766 | 0.0049 |
