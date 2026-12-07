@@ -20,9 +20,9 @@ To clarify the practical meaning of these bounds, E4 reanalyzes the 20 original 
 
 #### Notation and computational complexity
 
-Section 3.3 explains the eight statistics following Eq. (9): preliminary in-strength, the sums of observed and predicted missing incoming weights, their edge counts and means, and the dispersion of predicted missing weights. It also defines $z_i$ before Eq. (10) by centering and scaling the features using development-set statistics. To make the summation in Eq. (10) explicit, we will add direct definitions of $D_{dev}$ as the development graph set and $V_g$ as the node set of graph $g$.
+Section 3.3 explains the eight statistics following Eq. (9): preliminary in-strength, the sums of observed and predicted missing incoming weights, their edge counts and means, and the dispersion of predicted missing weights. It also defines z<sub>i</sub> before Eq. (10) by centering and scaling the features using development-set statistics. To make the summation in Eq. (10) explicit, we will add direct definitions of D<sub>dev</sub> as the development graph set and V<sub>g</sub> as the node set of graph g.
 
-**The $O(E+N)$ calibration time follows from the disjoint incoming candidate sets.** The complexity analysis following Algorithm 1 accounts for the candidate-edge scan in Lines 2–7. Each candidate edge is scanned once across all target nodes. Computing the eight statistics costs $O(E)$, where $E$ counts all candidate edges, including missing ones. Standardization, residual prediction, projection, and normalization cost $O(N)$. The streaming formulation requires $O(N)$ auxiliary state, and the current dense implementation uses $O(N^2)$ auxiliary space. The separate fusion stage costs $O(NMP)$.
+**The O(E+N) calibration time follows from the disjoint incoming candidate sets.** The complexity analysis following Algorithm 1 accounts for the candidate-edge scan in Lines 2–7. Each candidate edge is scanned once across all target nodes. Computing the eight statistics costs O(E), where E counts all candidate edges, including missing ones. Standardization, residual prediction, projection, and normalization cost O(N). The streaming formulation requires O(N) auxiliary state, and the current dense implementation uses O(N<sup>2</sup>) auxiliary space. The separate fusion stage costs O(NMP).
 
 #### Scalability
 
@@ -88,7 +88,7 @@ E1, E2, and E5–E7 use 20 synthetic development graphs and 20 independent test 
 
 Complete reference labels used for calibration and direct prediction are restricted to development graphs. Graph-specific GAT estimation uses observed test edges for training and validation.
 
-The evaluation metrics are in-strength error ($E_c$), normalized weight error ($E_w$), fused signal error ($E_x$), and MAE over unobserved edges. All supplementary METR-LA comparisons use graph estimates obtained under a common protocol; the original results are retained.
+The evaluation metrics are in-strength error (E<sub>c</sub>), normalized weight error (E<sub>w</sub>), fused signal error (E<sub>x</sub>), and MAE over unobserved edges. All supplementary METR-LA comparisons use graph estimates obtained under a common protocol; the original results are retained.
 
 ### E1. Structural statistics and direct prediction
 
@@ -123,7 +123,7 @@ Detailed metrics: [Tables A6 and A14](REBUTTAL_EXPERIMENTS.md).
 
 **Table S2. In-strength and fusion-weight errors for low-rank graph completion before and after calibration (E2).**
 
-| Dataset | Observed | $E_c$ before → after | $E_w$ before → after | Edge MAE |
+| Dataset | Observed | E<sub>c</sub> before → after | E<sub>w</sub> before → after | Edge MAE |
 | --- | --- | --- | --- | --- |
 | Synthetic | 40% | 13.2186 → 3.78963 | 0.199207 → 0.0837503 | 0.299052 |
 | Synthetic | 70% | 5.94258 → 2.48195 | 0.111434 → 0.0514037 | 0.269393 |
@@ -144,7 +144,7 @@ Detailed metrics: [Table A3](REBUTTAL_EXPERIMENTS.md).
 
 **Table S3. Fusion error and calibration time across synthetic graph sizes (E3).**
 
-| Nodes | Observed | Raw-GAT $E_x$ | ASGC $E_x$ | Reduction | Calibration (ms) |
+| Nodes | Observed | Raw-GAT E<sub>x</sub> | ASGC E<sub>x</sub> | Reduction | Calibration (ms) |
 | --- | --- | --- | --- | --- | --- |
 | 10 | 40% | 0.00845896 | 0.00693758 | 18.0% | 0.62 |
 | 10 | 70% | 0.0043413 | 0.00449643 | -3.6% | 0.64 |
@@ -171,8 +171,8 @@ Detailed metrics: [Table A4](REBUTTAL_EXPERIMENTS.md).
 
 | Metric | Scenarios | Bound lower | Error lower | Both lower | Bound only | Error only | Neither |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| $E_w$ | 20 | 16 | 16 | 16 | 0 | 0 | 4 |
-| $E_x$ | 20 | 16 | 16 | 13 | 3 | 3 | 1 |
+| E<sub>w</sub> | 20 | 16 | 16 | 16 | 0 | 0 | 4 |
+| E<sub>x</sub> | 20 | 16 | 16 | 13 | 3 | 3 | 1 |
 
 [Summary](results/rebuttal/bounds/e4_bound_summary.csv) · [Per-scenario results](results/rebuttal/bounds/e4_bound_scenarios.csv)
 
@@ -209,7 +209,7 @@ Detailed metrics: [Tables A10 and A18](REBUTTAL_EXPERIMENTS.md).
 
 **Table S6. Mean fused signal error across reference-data fractions (E6).**
 
-| Dataset | Dev graphs | Fraction | 40% $E_x$ | 70% $E_x$ |
+| Dataset | Dev graphs | Fraction | 40% E<sub>x</sub> | 70% E<sub>x</sub> |
 | --- | --- | --- | --- | --- |
 | Synthetic | 5 | 25% | 0.00627842 | 0.00335448 |
 | Synthetic | 10 | 50% | 0.005849 | 0.00290566 |
@@ -236,7 +236,7 @@ Detailed metrics: [Tables A11 and A19](REBUTTAL_EXPERIMENTS.md).
 
 **Table S7. Fusion error before and after calibration across graph completion methods (E7).**
 
-| Dataset | Completion | 40% $E_x$ before → after | Reduction | 70% $E_x$ before → after | Reduction |
+| Dataset | Completion | 40% E<sub>x</sub> before → after | Reduction | 70% E<sub>x</sub> before → after | Reduction |
 | --- | --- | --- | --- | --- | --- |
 | Synthetic | Raw-GAT | 0.00694033 → 0.00578173 | 16.7% | 0.00314644 → 0.00285298 | 9.3% |
 | Synthetic | LowRank | 0.0101057 → 0.00558645 | 44.7% | 0.00745886 → 0.00290848 | 61.0% |
@@ -259,7 +259,7 @@ Detailed metrics: [Table A21](REBUTTAL_EXPERIMENTS.md).
 
 **Table S8. Mean fused signal error under structured missingness patterns (E8).**
 
-| Mechanism | Observed | Raw-GAT $E_x$ | ASGC $E_x$ | Matched strength | Matched weight | Transfer strength | Transfer weight |
+| Mechanism | Observed | Raw-GAT E<sub>x</sub> | ASGC E<sub>x</sub> | Matched strength | Matched weight | Transfer strength | Transfer weight |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Uniform | 40% | 0.00613321 | 0.00540281 | 0.00617716 | 0.0113678 | 0.00617716 | 0.0113678 |
 | Uniform | 55% | 0.00513888 | 0.00450218 | 0.00504774 | 0.00895004 | 0.00504774 | 0.00895004 |
@@ -277,13 +277,13 @@ Detailed metrics: [Table A21](REBUTTAL_EXPERIMENTS.md).
 
 E9 examines how the ridge penalty affects fusion-weight estimation by evaluating seven penalty values through graph-grouped development cross-validation. Feature standardization is estimated from the training graphs within each fold.
 
-**Table S9 supports the original regularization choices for fusion-weight estimation.** The original choices, $\lambda=1$ for synthetic data and $\lambda=100$ for METR-LA, minimize development weight error among the evaluated values. METR-LA fused signal error is minimized at $\lambda=10$. The distinction reflects the dependence of normalized weights on graph structure and the additional dependence of fused signal error on the aggregated signals. These results support the original regularization choices with respect to the fusion-weight estimation objective.
+**Table S9 supports the original regularization choices for fusion-weight estimation.** The original choices, λ=1 for synthetic data and λ=100 for METR-LA, minimize development weight error among the evaluated values. METR-LA fused signal error is minimized at λ=10. The distinction reflects the dependence of normalized weights on graph structure and the additional dependence of fused signal error on the aggregated signals. These results support the original regularization choices with respect to the fusion-weight estimation objective.
 
 Detailed metrics: [Tables A12 and A20](REBUTTAL_EXPERIMENTS.md).
 
 **Table S9. Development-set regularization sensitivity (E9).**
 
-| $\lambda$ | Synthetic $E_w$ | Synthetic $E_x$ | METR-LA $E_w$ | METR-LA $E_x$ |
+| λ | Synthetic E<sub>w</sub> | Synthetic E<sub>x</sub> | METR-LA E<sub>w</sub> | METR-LA E<sub>x</sub> |
 | --- | --- | --- | --- | --- |
 | 0.01 | 0.0682214 | 0.00462136 | 0.360005 | 2.53578 |
 | 0.1 | 0.0681904 | 0.0046132 | 0.35986 | 2.53432 |
@@ -307,7 +307,7 @@ Detailed metrics: [Table A2](REBUTTAL_EXPERIMENTS.md).
 
 **Table S10. Feature ablation under a common node-wise projection, with the original AggregateBasic result for reference.**
 
-| Method | Projection | $E_w$ | $E_x$ |
+| Method | Projection | E<sub>w</sub> | E<sub>x</sub> |
 | --- | --- | --- | --- |
 | AggregateFull | paper-node-wise | 0.0688947 | 0.00442891 |
 | BiasOnly | paper-node-wise | 0.0813446 | 0.00545375 |
