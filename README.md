@@ -6,7 +6,7 @@ Code and reproducibility artifacts for the ICASSP 2027 submission:
 
 ## Author Response and Supplementary Material
 
-The following materials address the reviewers' comments and provide additional experimental evidence for the theoretical and methodological contributions of ASGC.
+The author response clarifies questions using the original manuscript. The supplementary experiments and analyses address specific reviewer questions and provide additional evidence for its conclusions.
 
 - [Response to Reviewers](REBUTTAL.md)
 - [Supplementary Experimental Results](REBUTTAL_EXPERIMENTS.md)
