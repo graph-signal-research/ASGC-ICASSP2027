@@ -8,17 +8,17 @@ We thank the reviewers. We clarify misunderstandings using the original manuscri
 
 ### Response to Reviewer 3B7A
 
-#### Motivation
+#### Fusion fidelity
 
 **Edge recovery and fusion accuracy are distinct optimization objectives under incomplete graph observations.** Table 1 illustrates this distinction: NodeMean achieves lower edge MAE than Raw-GAT (0.1493 versus 0.1531), yet produces higher fused signal error (0.0055 versus 0.0050). Section 1 and Fig. 1 explain why: incoming edge errors may accumulate or cancel before normalization. ASGC addresses this mismatch by calibrating node in-strengths, the structural quantities that determine normalized fusion weights, while retaining the completed adjacency for edge-level applications.
 
-#### Theoretical contribution
+#### Theoretical justification
 
 **Proposition 1 and Eqs. (7)–(8) establish the theoretical basis for strength-guided calibration.** Proposition 1 shows that node in-strengths suffice to determine the normalized fusion weights in Eq. (2). Graphs with identical in-strength vectors yield identical weights and, for fixed node signals, identical fused signals. Eqs. (7)–(8) bound weight and signal deviations in terms of in-strength errors. These results explain why reducing in-strength errors can improve fusion accuracy. ASGC estimates in-strength corrections while preserving the completed adjacency. In the original synthetic experiments, Table 1 shows a 14.4% reduction in mean fused signal error relative to Raw-GAT.
 
 To clarify the practical meaning of these bounds, E4 reanalyzes the 20 original synthetic scenarios. Table S4 shows that the weight-error bound and realized weight error decrease together in 16 scenarios. For fused signals, the bound and realized error each decrease in 16 scenarios, including 13 joint decreases. The bounds characterize error propagation; a smaller bound alone does not guarantee a smaller realized fusion error, which also depends on the node signals and their alignment with weight errors. The original theoretical analysis and the paired reductions in E4 therefore provide complementary evidence for the calibration design.
 
-#### Notation and computational complexity
+#### Notation and complexity
 
 Section 3.3 explains the eight statistics following Eq. (9): preliminary in-strength, the sums of observed and predicted missing incoming weights, their edge counts and means, and the dispersion of predicted missing weights. It also defines z<sub>i</sub> before Eq. (10) by centering and scaling the features using development-set statistics. To make the summation in Eq. (10) explicit, we will add direct definitions of D<sub>dev</sub> as the development graph set and V<sub>g</sub> as the node set of graph g.
 
@@ -28,7 +28,7 @@ Section 3.3 explains the eight statistics following Eq. (9): preliminary in-stre
 
 **ASGC maintains fusion gains at larger evaluated synthetic graph sizes.** The analysis following Algorithm 1 gives the calibration cost in terms of nodes and candidate edges. Our additional experiment E3 complements that analysis using synthetic graphs with 10, 20, 40, and 80 nodes, with independent development and test graphs at each size. Table S3 shows lower mean fused signal error in seven of eight settings, including both observation ratios at 20, 40, and 80 nodes. At 80 nodes, the mean fused signal error decreases by 49.3%–56.1%, with approximately 2.63 ms mean calibration time on a single-threaded CPU. The measured time is for calibration alone; GAT training and graph completion are separate stages. These findings support the scalability of strength-guided calibration within the evaluated synthetic graph family.
 
-#### Experimental design and feature contribution
+#### Experimental clarification
 
 Section 4.1 defines the baselines. Raw-GAT is the first-stage graph estimate; GlobalMean fills missing edges with the observed global mean; NodeMean uses the corresponding target’s observed incoming mean, with GlobalMean as a fallback when no incoming weights are observed. Section 4.1 also specifies deterministic signal imputation before feature construction. Signal imputation addresses missing node-signal entries, while graph completion estimates missing edges. The five synthetic signal profiles characterize baseline, moderate and severe balanced two-camp, minority-outlier, and three-camp signal heterogeneity; their construction is detailed below.
 
