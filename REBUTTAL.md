@@ -88,7 +88,7 @@ E1, E2, and E5–E7 use 20 synthetic development graphs and 20 independent test 
 
 Complete reference labels used for calibration and direct prediction are restricted to development graphs. Graph-specific GAT estimation uses observed test edges for training and validation.
 
-The evaluation metrics are in-strength error (E<sub>c</sub>), normalized weight error (E<sub>w</sub>), fused signal error (E<sub>x</sub>), and MAE over unobserved edges. All supplementary METR-LA comparisons use graph estimates obtained under a common protocol; the original results are retained. In Tables S1 and S5, bold values mark the lowest mean fused signal error among the listed methods at each dataset and observation ratio. Boldface indicates a descriptive minimum, not statistical significance.
+The evaluation metrics are in-strength error (E<sub>c</sub>), normalized weight error (E<sub>w</sub>), fused signal error (E<sub>x</sub>), and MAE over unobserved edges. All supplementary METR-LA comparisons use graph estimates obtained under a common protocol; the original results are retained. For tables spanning both datasets, fused-signal error means E<sub>x</sub> for synthetic graphs and E<sub>x,2</sub><sup>METR</sup>, the mean per-window temporal ℓ<sub>2</sub> deviation, for METR-LA. Bold and underline mark the lowest and second-lowest distinct errors within each comparable setting. Exact ties share a rank. Groups without a distinct comparison are left unmarked. Rank formatting is descriptive and carries no significance designation.
 
 ### E1. Structural statistics and direct prediction
 
@@ -102,12 +102,12 @@ Detailed metrics: [Tables A5 and A13](REBUTTAL_EXPERIMENTS.md).
 
 **Table S1. Mean fused signal error for direct prediction and ASGC (E1).**
 
-| Dataset | Observed | GlobalMean | Direct-Strength | Direct-Weight | Direct-Same-Features | ASGC |
-| --- | --- | --- | --- | --- | --- | --- |
-| Synthetic | 40% | 0.00661376 | 0.0101195 | 0.00937129 | **0.00577003** | 0.00578173 |
-| Synthetic | 70% | 0.00314592 | 0.00591373 | 0.00554282 | **0.00282754** | 0.00285298 |
-| METR-LA | 40% | **2.64139** | 5.06645 | 5.84709 | 2.80646 | 2.90451 |
-| METR-LA | 70% | **1.83406** | 2.64899 | 5.94009 | 1.90768 | 1.98297 |
+| Dataset | Observation | GlobalMean | Direct-Strength | Direct-Weight | Direct-Same-Features | ASGC |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Synthetic | 40% | 0.00661 | 0.01012 | 0.00937 | **0.00577** | 0̲.̲0̲0̲5̲7̲8̲ |
+| Synthetic | 70% | 0.00315 | 0.00591 | 0.00554 | **0.00283** | 0̲.̲0̲0̲2̲8̲5̲ |
+| METR-LA | 40% | **2.64139** | 5.06645 | 5.84709 | 2̲.̲8̲0̲6̲4̲6̲ | 2.90451 |
+| METR-LA | 70% | **1.83406** | 2.64899 | 5.94009 | 1̲.̲9̲0̲7̲6̲8̲ | 1.98297 |
 
 Raw-GAT and NodeMean reference errors are reported in Table S7; complete E1 comparisons, including edge MAE, are given in Tables A5 and A13.
 
@@ -123,12 +123,12 @@ Detailed metrics: [Tables A6 and A14](REBUTTAL_EXPERIMENTS.md).
 
 **Table S2. In-strength and fusion-weight errors for low-rank graph completion before and after calibration (E2).**
 
-| Dataset | Observed | E<sub>c</sub> before → after | E<sub>w</sub> before → after | Edge MAE |
-| --- | --- | --- | --- | --- |
-| Synthetic | 40% | 13.2186 → 3.78963 | 0.199207 → 0.0837503 | 0.299052 |
-| Synthetic | 70% | 5.94258 → 2.48195 | 0.111434 → 0.0514037 | 0.269393 |
-| METR-LA | 40% | 18.5038 → 14.9475 | 0.564014 → 0.397703 | 0.133143 |
-| METR-LA | 70% | 11.3976 → 9.68999 | 0.319458 → 0.255204 | 0.132946 |
+| Dataset | Observation | E<sub>c</sub> before → after | E<sub>w</sub> before → after | Missing-edge MAE |
+| --- | ---: | ---: | ---: | ---: |
+| Synthetic | 40% | 1̲3̲.̲2̲1̲8̲6̲ → **3.7896** | 0̲.̲1̲9̲9̲2̲ → **0.0838** | 0.2991 |
+| Synthetic | 70% | 5̲.̲9̲4̲2̲6̲ → **2.4819** | 0̲.̲1̲1̲1̲4̲ → **0.0514** | 0.2694 |
+| METR-LA | 40% | 1̲8̲.̲5̲0̲3̲8̲ → **14.9475** | 0̲.̲5̲6̲4̲0̲ → **0.3977** | 0.1331 |
+| METR-LA | 70% | 1̲1̲.̲3̲9̲7̲6̲ → **9.6900** | 0̲.̲3̲1̲9̲5̲ → **0.2552** | 0.1329 |
 
 Fused signal errors for the same low-rank completions are reported in Table S7; edge MAE is unchanged by calibration.
 
@@ -144,16 +144,16 @@ Detailed metrics: [Table A3](REBUTTAL_EXPERIMENTS.md).
 
 **Table S3. Fusion error and calibration time across synthetic graph sizes (E3).**
 
-| Nodes | Observed | Raw-GAT E<sub>x</sub> | ASGC E<sub>x</sub> | Reduction | Calibration (ms) |
-| --- | --- | --- | --- | --- | --- |
-| 10 | 40% | 0.00845896 | 0.00693758 | 18.0% | 0.62 |
-| 10 | 70% | 0.0043413 | 0.00449643 | -3.6% | 0.64 |
-| 20 | 40% | 0.0031922 | 0.00304699 | 4.5% | 0.86 |
-| 20 | 70% | 0.00172541 | 0.00145048 | 15.9% | 0.85 |
-| 40 | 40% | 0.00157498 | 0.00110181 | 30.0% | 1.46 |
-| 40 | 70% | 0.000942463 | 0.000580837 | 38.4% | 1.52 |
-| 80 | 40% | 0.00173965 | 0.00088194 | 49.3% | 2.67 |
-| 80 | 70% | 0.000780217 | 0.000342779 | 56.1% | 2.60 |
+| Nodes | Observation | Raw-GAT E<sub>x</sub> | ASGC E<sub>x</sub> | Reduction | Calibration time (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 | 40% | 0̲.̲0̲0̲8̲5̲ | **0.0069** | 18.0% | 0.62 |
+| 10 | 70% | **0.0043** | 0̲.̲0̲0̲4̲5̲ | -3.6% | 0.64 |
+| 20 | 40% | 0̲.̲0̲0̲3̲2̲ | **0.0030** | 4.5% | 0.86 |
+| 20 | 70% | 0̲.̲0̲0̲1̲7̲ | **0.0015** | 15.9% | 0.85 |
+| 40 | 40% | 0̲.̲0̲0̲1̲6̲ | **0.0011** | 30.0% | 1.46 |
+| 40 | 70% | 0̲.̲0̲0̲0̲9̲ | **0.0006** | 38.4% | 1.52 |
+| 80 | 40% | 0̲.̲0̲0̲1̲7̲ | **0.0009** | 49.3% | 2.67 |
+| 80 | 70% | 0̲.̲0̲0̲0̲8̲ | **0.0003** | 56.1% | 2.60 |
 
 Additional timing and memory measurements are reported in Table A3.
 
@@ -170,7 +170,7 @@ Detailed metrics: [Table A4](REBUTTAL_EXPERIMENTS.md).
 **Table S4. Changes in deterministic bounds and realized errors (E4).**
 
 | Metric | Scenarios | Bound lower | Error lower | Both lower | Bound only | Error only | Neither |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | E<sub>w</sub> | 20 | 16 | 16 | 16 | 0 | 0 | 4 |
 | E<sub>x</sub> | 20 | 16 | 16 | 13 | 3 | 3 | 1 |
 
@@ -186,12 +186,12 @@ Detailed metrics: [Tables A7–A9 and A15–A17](REBUTTAL_EXPERIMENTS.md).
 
 **Table S5. Mean fused signal error against development-tuned direct predictors (E5).**
 
-| Dataset | Observed | Direct-Strength | Direct-Weight | Visible-Ridge | ASGC |
-| --- | --- | --- | --- | --- | --- |
-| Synthetic | 40% | 0.00866076 | 0.0130632 | 0.00776786 | **0.00578173** |
-| Synthetic | 70% | 0.00383244 | 0.0059566 | 0.00461331 | **0.00285298** |
-| METR-LA | 40% | 6.50553 | 6.20794 | 3.13001 | **2.90451** |
-| METR-LA | 70% | 2.86904 | 5.77971 | 2.53028 | **1.98297** |
+| Dataset | Observation | Direct-Strength | Direct-Weight | Visible-Ridge | ASGC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Synthetic | 40% | 0.0087 | 0.0131 | 0̲.̲0̲0̲7̲8̲ | **0.0058** |
+| Synthetic | 70% | 0̲.̲0̲0̲3̲8̲ | 0.0060 | 0.0046 | **0.0029** |
+| METR-LA | 40% | 6.5055 | 6.2079 | 3̲.̲1̲3̲0̲0̲ | **2.9045** |
+| METR-LA | 70% | 2.8690 | 5.7797 | 2̲.̲5̲3̲0̲3̲ | **1.9830** |
 
 The shared Raw-GAT reference is reported in Table S7. Tables A7–A9 and A15–A17 provide the full comparisons and training details.
 
@@ -207,16 +207,16 @@ Detailed metrics: [Tables A10 and A18](REBUTTAL_EXPERIMENTS.md).
 
 **Table S6. Mean fused signal error across reference-data fractions (E6).**
 
-| Dataset | Dev graphs | Fraction | 40% E<sub>x</sub> | 70% E<sub>x</sub> |
-| --- | --- | --- | --- | --- |
-| Synthetic | 5 | 25% | 0.00627842 | 0.00335448 |
-| Synthetic | 10 | 50% | 0.005849 | 0.00290566 |
-| Synthetic | 15 | 75% | 0.00584713 | 0.00286616 |
-| Synthetic | 20 | 100% | 0.00578173 | 0.00285298 |
-| METR-LA | 1 | 25% | 3.03647 | 2.02893 |
-| METR-LA | 2 | 50% | 2.88528 | 1.95424 |
-| METR-LA | 3 | 75% | 2.89781 | 1.9705 |
-| METR-LA | 4 | 100% | 2.90451 | 1.98297 |
+| Dataset | Development graphs | Fraction | Fusion error (40% observation) | Fusion error (70% observation) |
+| --- | ---: | ---: | ---: | ---: |
+| Synthetic | 5 | 25% | 0.006278 | 0.00335 |
+| Synthetic | 10 | 50% | 0.005849 | 0.00291 |
+| Synthetic | 15 | 75% | 0̲.̲0̲0̲5̲8̲4̲7̲ | 0̲.̲0̲0̲2̲8̲7̲ |
+| Synthetic | 20 | 100% | **0.005782** | **0.00285** |
+| METR-LA | 1 | 25% | 3.036470 | 2.02893 |
+| METR-LA | 2 | 50% | **2.885279** | **1.95424** |
+| METR-LA | 3 | 75% | 2̲.̲8̲9̲7̲8̲1̲2̲ | 1̲.̲9̲7̲0̲5̲0̲ |
+| METR-LA | 4 | 100% | 2.904507 | 1.98297 |
 
 Raw-GAT reference errors are given in Table S7. Weight errors and variation across reference subsets are reported in Tables A10 and A18.
 
@@ -232,16 +232,16 @@ Detailed metrics: [Tables A11 and A19](REBUTTAL_EXPERIMENTS.md).
 
 **Table S7. Fusion error before and after calibration across graph completion methods (E7).**
 
-| Dataset | Completion | 40% E<sub>x</sub> before → after | Reduction | 70% E<sub>x</sub> before → after | Reduction |
-| --- | --- | --- | --- | --- | --- |
-| Synthetic | Raw-GAT | 0.00694033 → 0.00578173 | 16.7% | 0.00314644 → 0.00285298 | 9.3% |
-| Synthetic | LowRank | 0.0101057 → 0.00558645 | 44.7% | 0.00745886 → 0.00290848 | 61.0% |
-| Synthetic | NodeMean | 0.00751973 → 0.00490226 | 34.8% | 0.00356328 → 0.0030152 | 15.4% |
-| Synthetic | GlobalMean | 0.00661376 → 0.00610972 | 7.6% | 0.00314592 → 0.00320114 | -1.8% |
-| METR-LA | Raw-GAT | 4.87849 → 2.90451 | 40.5% | 2.81763 → 1.98297 | 29.6% |
-| METR-LA | LowRank | 3.73062 → 2.61571 | 29.9% | 2.77481 → 1.95554 | 29.5% |
-| METR-LA | NodeMean | 3.48089 → 2.52041 | 27.6% | 2.29268 → 1.8313 | 20.1% |
-| METR-LA | GlobalMean | 2.64139 → 2.56424 | 2.9% | 1.83406 → 1.86766 | -1.8% |
+| Dataset | Completion | Fusion error (40% observation) before → after | Reduction | Fusion error (70% observation) before → after | Reduction |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Synthetic | Raw-GAT | 0̲.̲0̲0̲6̲9̲ → 0.0058 | 16.7% | 0̲.̲0̲0̲3̲1̲4̲6̲4̲ → **0.0028530** | 9.3% |
+| Synthetic | LowRank | 0.0101 → 0̲.̲0̲0̲5̲6̲ | 44.7% | 0.0074589 → 0̲.̲0̲0̲2̲9̲0̲8̲5̲ | 61.0% |
+| Synthetic | NodeMean | 0.0075 → **0.0049** | 34.8% | 0.0035633 → 0.0030152 | 15.4% |
+| Synthetic | GlobalMean | **0.0066** → 0.0061 | 7.6% | **0.0031459** → 0.0032011 | -1.8% |
+| METR-LA | Raw-GAT | 4.8785 → 2.9045 | 40.5% | 2.8176325 → 1.9829750 | 29.6% |
+| METR-LA | LowRank | 3.7306 → 2.6157 | 29.9% | 2.7748101 → 1.9555384 | 29.5% |
+| METR-LA | NodeMean | 3̲.̲4̲8̲0̲9̲ → **2.5204** | 27.6% | 2̲.̲2̲9̲2̲6̲8̲0̲0̲ → **1.8312972** | 20.1% |
+| METR-LA | GlobalMean | **2.6414** → 2̲.̲5̲6̲4̲2̲ | 2.9% | **1.8340564** → 1̲.̲8̲6̲7̲6̲5̲6̲6̲ | -1.8% |
 
 [Synthetic summary](results/rebuttal/followup/synthetic/e7_summary.csv) · [METR-LA summary](results/rebuttal/followup/METR-LA/e7_summary.csv) · [Synthetic paired results](results/rebuttal/followup/synthetic/e7_paired.csv) · [METR-LA paired results](results/rebuttal/followup/METR-LA/e7_paired.csv)
 
@@ -255,17 +255,17 @@ Detailed metrics: [Table A21](REBUTTAL_EXPERIMENTS.md).
 
 **Table S8. Mean fused signal error under structured missingness patterns (E8).**
 
-| Mechanism | Observed | Raw-GAT E<sub>x</sub> | ASGC E<sub>x</sub> | Matched strength | Matched weight | Transfer strength | Transfer weight |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Uniform | 40% | 0.00613321 | 0.00540281 | 0.00617716 | 0.0113678 | 0.00617716 | 0.0113678 |
-| Uniform | 55% | 0.00513888 | 0.00450218 | 0.00504774 | 0.00895004 | 0.00504774 | 0.00895004 |
-| Uniform | 70% | 0.00381938 | 0.00300185 | 0.00394984 | 0.0082046 | 0.00394984 | 0.0082046 |
-| Target-biased | 40% | 0.00580069 | 0.00603899 | 0.00736679 | 0.011918 | 0.00775806 | 0.0110647 |
-| Target-biased | 55% | 0.00518407 | 0.00483181 | 0.00586199 | 0.0108001 | 0.00618447 | 0.00944722 |
-| Target-biased | 70% | 0.0039501 | 0.003609 | 0.00469695 | 0.00958663 | 0.004658 | 0.0084133 |
-| Block | 40% | 0.00616193 | 0.00630924 | 0.00688004 | 0.0100346 | 0.00750125 | 0.01241 |
-| Block | 55% | 0.00510884 | 0.0057264 | 0.00581282 | 0.00755077 | 0.0062569 | 0.0103578 |
-| Block | 70% | 0.00434918 | 0.003347 | 0.00441497 | 0.00583079 | 0.00462073 | 0.00806994 |
+| Missingness pattern | Observation | Raw-GAT E<sub>x</sub> | ASGC E<sub>x</sub> | Matched strength | Matched weight | Transfer strength | Transfer weight |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Uniform | 40% | 0̲.̲0̲0̲6̲1̲3̲ | **0.00540** | 0.00618 | 0.01137 | 0.00618 | 0.01137 |
+| Uniform | 55% | 0.00514 | **0.00450** | 0̲.̲0̲0̲5̲0̲5̲ | 0.00895 | 0̲.̲0̲0̲5̲0̲5̲ | 0.00895 |
+| Uniform | 70% | 0̲.̲0̲0̲3̲8̲2̲ | **0.00300** | 0.00395 | 0.00820 | 0.00395 | 0.00820 |
+| Target-biased | 40% | **0.00580** | 0̲.̲0̲0̲6̲0̲4̲ | 0.00737 | 0.01192 | 0.00776 | 0.01106 |
+| Target-biased | 55% | 0̲.̲0̲0̲5̲1̲8̲ | **0.00483** | 0.00586 | 0.01080 | 0.00618 | 0.00945 |
+| Target-biased | 70% | 0̲.̲0̲0̲3̲9̲5̲ | **0.00361** | 0.00470 | 0.00959 | 0.00466 | 0.00841 |
+| Block | 40% | **0.00616** | 0̲.̲0̲0̲6̲3̲1̲ | 0.00688 | 0.01003 | 0.00750 | 0.01241 |
+| Block | 55% | **0.00511** | 0̲.̲0̲0̲5̲7̲3̲ | 0.00581 | 0.00755 | 0.00626 | 0.01036 |
+| Block | 70% | 0̲.̲0̲0̲4̲3̲5̲ | **0.00335** | 0.00441 | 0.00583 | 0.00462 | 0.00807 |
 
 [Full metrics](results/rebuttal/followup/e8_summary.csv) · [Paired results](results/rebuttal/followup/e8_paired.csv)
 
@@ -279,15 +279,15 @@ Detailed metrics: [Tables A12 and A20](REBUTTAL_EXPERIMENTS.md).
 
 **Table S9. Development-set regularization sensitivity (E9).**
 
-| λ | Synthetic E<sub>w</sub> | Synthetic E<sub>x</sub> | METR-LA E<sub>w</sub> | METR-LA E<sub>x</sub> |
-| --- | --- | --- | --- | --- |
-| 0.01 | 0.0682214 | 0.00462136 | 0.360005 | 2.53578 |
-| 0.1 | 0.0681904 | 0.0046132 | 0.35986 | 2.53432 |
-| 1.0 | 0.0681515 | 0.00458283 | 0.358558 | 2.52168 |
-| 10.0 | 0.0696278 | 0.00475574 | 0.352402 | 2.47472 |
-| 100.0 | 0.0750168 | 0.00508754 | 0.350585 | 2.4917 |
-| 1000.0 | 0.079767 | 0.00534808 | 0.370946 | 2.78543 |
-| 10000.0 | 0.0810104 | 0.00542592 | 0.385741 | 3.00699 |
+| λ | Synthetic E<sub>w</sub> | Synthetic E<sub>x</sub> | METR-LA E<sub>w</sub> | METR-LA E<sub>x,2</sub><sup>METR</sup> |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.01 | 0.06822 | 0.00462 | 0.3600 | 2.5358 |
+| 0.1 | 0̲.̲0̲6̲8̲1̲9̲ | 0̲.̲0̲0̲4̲6̲1̲ | 0.3599 | 2.5343 |
+| 1.0 | **0.06815** | **0.00458** | 0.3586 | 2.5217 |
+| 10.0 | 0.06963 | 0.00476 | 0̲.̲3̲5̲2̲4̲ | **2.4747** |
+| 100.0 | 0.07502 | 0.00509 | **0.3506** | 2̲.̲4̲9̲1̲7̲ |
+| 1000.0 | 0.07977 | 0.00535 | 0.3709 | 2.7854 |
+| 10000.0 | 0.08101 | 0.00543 | 0.3857 | 3.0070 |
 
 [Synthetic summary](results/rebuttal/followup/synthetic/e9_summary.csv) · [METR-LA summary](results/rebuttal/followup/METR-LA/e9_summary.csv)
 
@@ -304,12 +304,12 @@ Detailed metrics: [Table A2](REBUTTAL_EXPERIMENTS.md).
 **Table S10. Feature ablation under a common node-wise projection, with the original AggregateBasic result for reference.**
 
 | Method | Projection | E<sub>w</sub> | E<sub>x</sub> |
-| --- | --- | --- | --- |
-| AggregateFull | paper-node-wise | 0.0688947 | 0.00442891 |
-| BiasOnly | paper-node-wise | 0.0813446 | 0.00545375 |
-| historical-four | historical-graph-wide | 0.0715377 | 0.00496316 |
-| historical-four | paper-node-wise | 0.0716763 | 0.00497308 |
-| paper-three | paper-node-wise | 0.0817778 | 0.00549083 |
+| --- | --- | ---: | ---: |
+| AggregateFull | paper-node-wise | **0.0689** | **0.00443** |
+| BiasOnly | paper-node-wise | 0.0813 | 0.00545 |
+| historical-four | historical-graph-wide | 0.0715 | 0.00496 |
+| historical-four | paper-node-wise | 0̲.̲0̲7̲1̲7̲ | 0̲.̲0̲0̲4̲9̲7̲ |
+| paper-three | paper-node-wise | 0.0818 | 0.00549 |
 
 The historical-four result with graph-wide projection corresponds to the original AggregateBasic row. Table A2 reports all feature sets under both projections.
 

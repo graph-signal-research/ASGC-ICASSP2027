@@ -90,85 +90,88 @@ def metr_la_table(config: dict) -> pd.DataFrame:
             rows.append(row)
     return pd.DataFrame(rows)
 
+RANK_NOTE = (
+    'Bold and underline mark the lowest and second-lowest distinct errors, '
+    'respectively, within each comparison. Exact ties share the same rank.'
+)
+
+
+def ranked_cells(group: pd.DataFrame, columns: list[str], latex: bool = False):
+    """Rank the original values and associate significance independently."""
+    ranks = {column: sorted(set(group[column]))[:2] for column in columns}
+    precision = {}
+    for column in columns:
+        values = set(group[column])
+        digits = 4
+        while len({f'{value:.{digits}f}' for value in values}) < len(values):
+            digits += 1
+        precision[column] = digits
+
+    for _, row in group.iterrows():
+        cells = []
+        for column in columns:
+            value = row[column]
+            label = f'{value:.{precision[column]}f}'
+            if value == ranks[column][0]:
+                label = '\\textbf{' + label + '}' if latex else f'**{label}**'
+            elif len(ranks[column]) > 1 and value == ranks[column][1]:
+                label = '\\underline{' + label + '}' if latex else ''.join(character + '\u0332' for character in label)
+            metric = column.removesuffix('_mean')
+            if row.get(f'{metric}_significant', False):
+                label += '$^*$' if latex else '<sup>*</sup>'
+            cells.append(label)
+        yield row, cells
+
+
 def synthetic_markdown(table: pd.DataFrame) -> str:
     """Format Table 1 as Markdown."""
     lines = [
-        '| Method | Edge MAE | E<sub>c</sub> | E<sub>w</sub> | E<sub>x</sub> |',
-        '|---|---:|---:|---:|---:|',
+        '**Table 1. Mean errors over 20 synthetic test scenarios under uniform edge missingness.**',
+        '',
+        '| Method | Missing-edge MAE | E<sub>c</sub> | E<sub>w</sub> | E<sub>x</sub> |',
+        '| --- | ---: | ---: | ---: | ---: |',
     ]
-    for _, row in table.iterrows():
-        cells = [f"{row['Edge MAE']:.4f}"]
-        for metric in METRICS:
-            value = f'{row[metric]:.4f}'
-            if bool(row[f'{metric}_significant']):
-                value += '*'
-            cells.append(value)
-        lines.append(f"| {row['Method']} | " + ' | '.join(cells) + ' |')
-
-    lines.extend(
-        [
-            '',
-            '* Paired 95% bootstrap confidence interval for ASGC minus '
-            'Raw-GAT lies below zero.',
-        ]
-    )
+    for row, cells in ranked_cells(table, ['Edge MAE', *METRICS]):
+        lines.append('| ' + ' | '.join([row['Method'], *cells]) + ' |')
+    lines.extend([
+        '', RANK_NOTE, '',
+        '<sup>*</sup> The graph-level paired 95% bootstrap confidence interval '
+        'for ASGC minus Raw-GAT lies entirely below zero (3,000 resamples).',
+        'MAE denotes mean absolute error. E<sub>c</sub>, E<sub>w</sub>, and '
+        'E<sub>x</sub> denote in-strength, normalized-weight, and fused-signal errors.',
+    ])
     return '\n'.join(lines) + '\n'
 
 
 def metr_la_markdown(table: pd.DataFrame) -> str:
     """Format paper Table 2 as Markdown."""
     lines = [
-        '| Obs. | Method | E<sub>c</sub> | E<sub>w</sub> | E<sub>x,2</sub><sup>METR</sup> |',
-        '|---:|---|---:|---:|---:|',
+        '**Table 2. METR-LA mean errors at two graph observation ratios.**',
+        '',
+        '| Observation | Method | E<sub>c</sub> | E<sub>w</sub> | E<sub>x,2</sub><sup>METR</sup> |',
+        '| ---: | --- | ---: | ---: | ---: |',
     ]
-    for _, row in table.iterrows():
-        cells = []
-        for metric in METRICS:
-            value = f"{row[f'{metric}_mean']:.4f}"
-            if bool(row[f'{metric}_significant']):
-                value += '*'
-            cells.append(value)
-        lines.append(
-            f"| {int(row['Observation'])}% | {row['Method']} | "
-            + ' | '.join(cells)
-            + ' |'
-        )
-
-    lines.extend(
-        [
-            '',
-            '* Exact two-sided graph-level paired sign-flip p < 0.05 after '
-            'averaging two masks within each test graph.',
-            'E<sub>x,2</sub><sup>METR</sup> is the mean per-window temporal '
-            'ℓ<sub>2</sub> fused-signal deviation.',
-        ]
-    )
+    for ratio, group in table.groupby('Observation', sort=False):
+        for row, cells in ranked_cells(group, [f'{metric}_mean' for metric in METRICS]):
+            lines.append('| ' + ' | '.join([f'{ratio}%', row['Method'], *cells]) + ' |')
+    lines.extend([
+        '', RANK_NOTE, '',
+        '<sup>*</sup> ASGC versus Raw-GAT, exact two-sided graph-level '
+        'paired sign-flip test, p &lt; 0.05 after averaging two masks per test graph.',
+        'E<sub>x,2</sub><sup>METR</sup> is the mean per-window temporal '
+        'ℓ<sub>2</sub> fused-signal deviation.',
+    ])
     return '\n'.join(lines) + '\n'
-
-def latex_value(row: pd.Series, metric: str) -> str:
-    """Format one synthetic metric cell for LaTeX."""
-    value = f'{row[metric]:.4f}'
-    if bool(row[f'{metric}_significant']):
-        return '\\textbf{' + value + '}$^*$'
-    return value
 
 
 def write_latex_table1(table: pd.DataFrame, path: Path) -> None:
     """Write the synthetic paper table in LaTeX format."""
     lines = [
-        '\\begin{tabular}{lrrrr}',
-        '\\toprule',
-        'Method & Edge MAE & $E_c$ & $E_w$ & $E_x$\\\\',
-        '\\midrule',
+        '\\begin{tabular}{lrrrr}', '\\toprule',
+        'Method & Missing-edge MAE & $E_c$ & $E_w$ & $E_x$\\\\', '\\midrule',
     ]
-    for _, row in table.iterrows():
-        edge = f"{row['Edge MAE']:.4f}"
-        if row['Method'] == 'NodeMean':
-            edge = '\\textbf{' + edge + '}'
-        lines.append(
-            f"{row['Method']} & {edge} & {latex_value(row, 'E_c')} & "
-            f"{latex_value(row, 'E_w')} & {latex_value(row, 'E_x')}\\\\"
-        )
+    for row, cells in ranked_cells(table, ['Edge MAE', *METRICS], latex=True):
+        lines.append(' & '.join([row['Method'], *cells]) + '\\\\')
     lines.extend(['\\bottomrule', '\\end{tabular}'])
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -176,25 +179,16 @@ def write_latex_table1(table: pd.DataFrame, path: Path) -> None:
 def write_latex_table2(table: pd.DataFrame, path: Path) -> None:
     """Write the METR-LA paper table in LaTeX format."""
     lines = [
-        '\\begin{tabular}{clccc}',
-        '\\toprule',
-        'Obs. & Method & $E_c$ & $E_w$ & $E_{x,2}^{\\mathrm{METR}}$\\\\',
+        '\\begin{tabular}{rlrrr}', '\\toprule',
+        'Observation & Method & $E_c$ & $E_w$ & $E_{x,2}^{\\mathrm{METR}}$\\\\',
         '\\midrule',
     ]
-    for _, row in table.iterrows():
-        cells = []
-        for metric in METRICS:
-            value = f"{row[f'{metric}_mean']:.4f}"
-            if bool(row[f'{metric}_significant']):
-                value = '\\textbf{' + value + '}$^*$'
-            cells.append(value)
-        lines.append(
-            f"{int(row['Observation'])}\\% & {row['Method']} & "
-            + ' & '.join(cells)
-            + '\\\\'
-        )
+    for ratio, group in table.groupby('Observation', sort=False):
+        for row, cells in ranked_cells(group, [f'{metric}_mean' for metric in METRICS], latex=True):
+            lines.append(' & '.join([f'{ratio}\\%', row['Method'], *cells]) + '\\\\')
     lines.extend(['\\bottomrule', '\\end{tabular}'])
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(

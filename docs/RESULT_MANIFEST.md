@@ -12,8 +12,8 @@ Paper-facing results are traced to the released source artifacts below.
   - `results/frozen/synthetic/table1_paired_bootstrap.csv` - SHA-256 `8045b8beefa041ea9063c356d97bd2b5a3db618019be040f2ca581696757250b`
 - Outputs:
   - `results/reproduced/tables/table1_paper.csv` - SHA-256 `0487096d9693b0eda624dbdb105343e6be7b733062b09b9c6c9fea1c563131a8`
-  - `results/reproduced/tables/table1_paper.md` - SHA-256 `86a022f556e0836f2266927fe434943cd16db30fe9757d0303a85b11e13e3daa`
-  - `results/reproduced/tables/table1_paper.tex` - SHA-256 `27eeae069e2b0c690a7d2c9416416686dbd6f7c4d49d77be22b50bc9d7509100`
+  - `results/reproduced/tables/table1_paper.md` - SHA-256 `e7b83f561d7c5b313f70223e00ebea654d0cab9a402ae769b5dcb786a5d1d2a9`
+  - `results/reproduced/tables/table1_paper.tex` - SHA-256 `9323196eb9b11a0e302392bcabbb71cca91762abbc02e956169c941d49ce2246`
 
 ## Table 2 - node-disjoint METR-LA
 
@@ -26,8 +26,8 @@ Paper-facing results are traced to the released source artifacts below.
   - `results/frozen/metr_la_topology_disjoint/test_scenario_metrics.csv` - SHA-256 `e290b5c618fed84e6e669062f7075ed5629f8d39f27b2a57b8cae4360488d957`
 - Outputs:
   - `results/reproduced/tables/table2_paper.csv` - SHA-256 `80b2b51eac03cc486ba5e850ac968d2f0c7b26db1ce324f36d55d28e51f2cdaa`
-  - `results/reproduced/tables/table2_paper.md` - SHA-256 `d1c3db212de4cd390e28cbe8dbc96b153772672b7e7213faab6b605e6cdeec98`
-  - `results/reproduced/tables/table2_paper.tex` - SHA-256 `2d497c4b58019adf1ab9fe9597c2fff1bc65fee95330ee8f103de9253c138ea0`
+  - `results/reproduced/tables/table2_paper.md` - SHA-256 `fa47f0568639b44e7caff83785f70c4c666ae50a0d36cffe90a52a853acca121`
+  - `results/reproduced/tables/table2_paper.tex` - SHA-256 `9159ac4eb17419c4ef789bdf6913cadb1414fc32c73fdb2652b9165578317cc9`
 
 ## METR-LA protocol/statistics artifacts
 
