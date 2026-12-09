@@ -4,33 +4,29 @@
 
 ## Author response
 
-We thank the reviewers. We clarify misunderstandings using the original manuscript and provide supplementary evidence supporting its conclusions. Tables S1–S10 summarize experiments E1–E9 and the feature ablation. The experimental protocols, full metrics, and statistical comparisons are provided in [Tables A1–A21](REBUTTAL_EXPERIMENTS.md).
+We thank the reviewers. We clarify misunderstandings using evidence already in the manuscript, with extensive supplementary experiments and analyses corroborating its conclusions. Tables S1–S10 summarize this evidence (E1–E9 and the feature ablation). Detailed experimental protocols, full metrics, and statistical comparisons are provided in [Tables A1–A21](REBUTTAL_EXPERIMENTS.md).
 
 ### Response to Reviewer 3B7A
 
 #### Fusion fidelity
 
-**Edge recovery and fusion accuracy are distinct objectives under incomplete graph observations.** Table 1 illustrates the distinction: NodeMean has a lower edge MAE than Raw-GAT (0.1493 versus 0.1531), but a higher fused signal error (0.0055 versus 0.0050). As explained in Section 1 and Fig. 1, incoming edge errors may accumulate or cancel before normalization. This motivates ASGC: calibrating the node in-strengths that determine normalized fusion weights while retaining the completed adjacency for edge-level applications.
+**Edge recovery and fusion accuracy are distinct objectives under incomplete graph observations.** Section 1 and Fig. 1 explain why: incoming edge errors may accumulate or cancel before normalization. Table 1 illustrates this distinction: NodeMean has a lower edge MAE than Raw-GAT (0.1493 versus 0.1531), but a higher fused signal error (0.0055 versus 0.0050). The discrepancy motivates ASGC's calibration of the node in-strengths that determine normalized fusion weights, with the completed adjacency retained for edge-level applications.
 
 #### Theoretical justification
 
-**Proposition 1 identifies node in-strengths as sufficient for the normalized fusion weights in Eq. (2).** Graphs with identical in-strength vectors therefore yield identical weights and, for fixed node signals, identical fused signals. Eqs. (7)–(8) relate deviations in weights and fused signals to in-strength errors, providing the rationale for calibration. ASGC estimates in-strength corrections while preserving the completed adjacency. In the original synthetic experiments, Table 1 reports a 14.4% reduction in mean fused signal error relative to Raw-GAT.
+**Proposition 1 identifies node in-strengths as a sufficient structural representation for normalized fusion in Eq. (2).** Graphs with identical in-strength vectors yield identical fusion weights and, for fixed node signals, identical fused signals. This identifies aggregation-invariant edge perturbations and explains why edge-level reconstruction accuracy alone does not determine fusion fidelity. Eqs. (7)–(8) bound weight and fused signal deviations via in-strength errors, providing the theoretical basis for targeted calibration of this fusion-relevant structural quantity. With the completed adjacency unchanged, the original experiments report mean fused signal error reductions of 14.4% on synthetic graphs and 29.7%–40.5% on METR-LA relative to Raw-GAT (Tables 1–2).
 
-E4 examines how the theoretical bounds relate to realized errors in the 20 original synthetic scenarios. In Table S4, the weight-error bound and actual weight error decrease together in 16 scenarios. The fused signal bound and actual error each decrease in 16 scenarios, including 13 joint decreases. The two quantities need not decrease together because realized fusion error also depends on the node signals and their alignment with weight errors. The bounds quantify worst-case error propagation; E4 complements them with paired evidence on realized errors.
+E4 reanalyzes the theoretical bounds and realized errors in the 20 original synthetic scenarios. In Table S4, the weight-error bound and actual weight error decrease together in 16 scenarios. The fused signal bound and actual error each decrease in 16 scenarios, including 13 joint decreases. The bounds quantify worst-case error propagation; realized fusion errors also depend on the node signals and their alignment with weight errors. This paired analysis provides empirical evidence of the fusion improvements alongside the deterministic error bounds.
 
 #### Notation and complexity
 
-Section 3.3 explains the eight statistics after Eq. (9): preliminary in-strength, the observed and predicted missing incoming weight sums, their edge counts and means, and the dispersion of predicted missing weights. It defines z<sub>i</sub> before Eq. (10) using centering and scaling statistics fitted on the development set. We will explicitly define D<sub>dev</sub> as the development graph set and V<sub>g</sub> as the node set of graph g in Eq. (10).
+Section 3.3 already explains the eight statistics after Eq. (9): preliminary in-strength, the observed and predicted missing incoming weight sums, their edge counts and means, and the dispersion of predicted missing weights. It also defines z<sub>i</sub> before Eq. (10) using centering and scaling statistics fitted on the development set. We will explicitly define D<sub>dev</sub> as the development graph set and V<sub>g</sub> as the node set of graph g in Eq. (10).
 
-**Calibration requires O(E+N) time because the incoming candidate sets are disjoint.** The analysis after Algorithm 1 accounts for the edge scan in Lines 2–7: each candidate edge is visited once across all target nodes. The eight statistics require O(E) operations, where E includes all candidate edges, including missing ones. Standardization, residual prediction, projection, and normalization require O(N) operations. Target-wise streaming accumulation uses O(N) auxiliary state, whereas the current dense implementation uses O(N<sup>2</sup>) auxiliary space. The separate fusion stage costs O(NMP).
-
-#### Scalability
-
-**ASGC reduces mean fusion error by 49.3%–56.1% relative to Raw-GAT on the evaluated 80-node synthetic graphs, with an average calibration time of approximately 2.63 ms.** E3 complements the complexity analysis following Algorithm 1 by evaluating 10-, 20-, 40-, and 80-node synthetic graphs, using independent development and test graphs at each size. Table S3 reports lower mean fused signal error in seven of eight settings, including both observation ratios at 20, 40, and 80 nodes. Timings are measured on a single-threaded CPU and cover calibration alone; GAT training and graph completion are separate stages. These results characterize scalability within the evaluated synthetic graph family.
+**Calibration requires O(E+N) time because the incoming candidate sets are disjoint.** As analyzed after Algorithm 1, the loop in Lines 2–7 partitions the candidate edges by target node: each candidate edge is visited once across all target nodes. The eight statistics require O(E) operations in total, where E includes all candidate edges, including missing ones. Standardization, residual prediction, projection, and normalization require O(N) operations. Target-wise streaming accumulation uses O(N) auxiliary state, whereas the current dense implementation uses O(N<sup>2</sup>) auxiliary space. The separate fusion stage costs O(NMP).
 
 #### Experimental clarification
 
-Section 4.1 defines the baselines and specifies deterministic signal imputation before feature construction. Raw-GAT is the first-stage graph estimate. GlobalMean fills missing edges with the observed global mean; NodeMean uses the target's observed incoming mean, with GlobalMean as a fallback when the target has no observed incoming weights. Signal imputation handles missing node-signal entries, while graph completion estimates missing edges. The five original signal profiles—baseline, moderate and severe balanced two-camp, minority-outlier, and three-camp—are detailed in the supplementary material below.
+Section 4.1 already defines the baselines and specifies deterministic signal imputation before feature construction. Raw-GAT is the first-stage graph estimate. GlobalMean fills missing edges with the observed global mean; NodeMean uses the target's observed incoming mean, with GlobalMean as a fallback when the target has no observed incoming weights. Signal imputation handles missing node-signal entries as input preprocessing, while graph completion estimates the missing edges in the problem formulation of Section 2.1. The five original signal-heterogeneity profiles—baseline, moderate and severe balanced two-camp, minority-outlier, and three-camp—are detailed in the supplementary material below.
 
 The original AggregateBasic ablation uses four statistics: the observed and predicted missing incoming weight sums and their respective edge counts, with graph-wide projection. Its description in the manuscript lists three statistics. We correct the description in the supplement and will revise it in the final manuscript; the submitted ASGC method and original experimental values remain unchanged.
 
@@ -46,7 +42,15 @@ ASGC refines fusion-relevant quantities through incoming-edge statistics while r
 
 #### Structural representation
 
-**E1 supports the value of the eight-feature representation across residual and absolute in-strength regression.** The two formulations use the same features, development split, regularization, and projection. Absolute regression gives slightly lower mean fused signal errors in all four settings, with all four paired confidence intervals including zero. Table S10 complements this comparison by varying the feature set under a common node-wise projection. Together, E1 and S10 identify the shared structural representation as a central contributor to fusion-weight estimation.
+**E1 supports the use of the eight-feature representation in both residual and absolute in-strength regression.** The two formulations use the same features, development split, regularization, and projection. Absolute regression gives slightly lower mean fused signal errors in all four settings, with all four paired confidence intervals including zero. Table S10 complements this comparison by varying the feature set under a common node-wise projection. Together, these results support the eight-feature design across the evaluated regression formulations.
+
+#### Evaluation objective and interpretation
+
+**Sections 2.1–2.2 define fidelity to the fused signal of the complete reference graph under the specified normalized weighting rule as the evaluation objective.** Eqs. (7)–(8) characterize deterministic error propagation, while the paired analysis in Table S4 reports realized errors separately. The original and supplementary experiments assess complete-graph fusion fidelity across the evaluated graph sizes, reference-data quantities, and missingness patterns. External forecasting or estimation tasks require separately defined objectives and evaluation protocols.
+
+#### Scalability
+
+**ASGC reduces mean fusion error by 49.3%–56.1% relative to Raw-GAT on the evaluated 80-node synthetic graphs, with an average calibration time of approximately 2.63 ms.** E3 complements the complexity analysis following Algorithm 1 by evaluating 10-, 20-, 40-, and 80-node synthetic graphs, using independent development and test graphs at each size. Table S3 reports lower mean fused signal error in seven of eight settings, including both observation ratios at 20, 40, and 80 nodes. Timings are measured on a single-threaded CPU and cover calibration alone; GAT training and graph completion are separate stages. These results characterize scalability within the evaluated synthetic graph family.
 
 #### Reference data and generalization
 
@@ -54,19 +58,15 @@ ASGC refines fusion-relevant quantities through incoming-edge statistics while r
 
 E8 evaluates transfer across three missingness patterns, while E9 examines the sensitivity of fusion-weight estimation to the ridge penalty on development graphs. Together with E6, they characterize how calibration performance varies with reference-data availability, observation patterns, and regularization. The corresponding protocols and results are presented below.
 
-#### Evaluation objective
-
-**The evaluation objective in Section 2.1 is fidelity to the fused signal of the complete reference graph under the specified normalized weighting rule.** The supplementary experiments assess this objective across graph sizes, reference-data quantities, and missingness patterns. External forecasting or estimation tasks require separately defined objectives and evaluation protocols.
-
 ### Response to AC16
 
 #### Scope and scientific significance
 
-**ASGC addresses graph signal fusion when the directed relations that determine the fusion weights are incompletely observed.** Refs. [1]–[3] connect the problem to graph signal processing, Refs. [6]–[21] to graph recovery and estimation, and Refs. [22]–[26] to estimation for downstream objectives. ASGC links in-strength sufficiency and error propagation for the specified fusion operator to a target-wise calibration mechanism. This connection between graph estimation and downstream signal fusion aligns with graph signal processing within Signal Processing Theory and Methods.
+**ASGC addresses a graph signal processing problem: how graph reconstruction errors propagate through normalized fusion.** Section 1 and Refs. [22]–[26] motivate the study of graph estimation in relation to downstream objectives. Refs. [1]–[3] connect the problem to graph signal processing, and Refs. [6]–[21] to graph recovery and estimation. Proposition 1 and Eqs. (7)–(8) link the structural representation governing the specified fusion operator to its error propagation, providing the basis for target-wise calibration. This focus on the fusion operator and its sensitivity to graph estimation errors aligns with Signal Processing Theory and Methods (SPTM).
 
 #### Applicability across completion methods
 
-**Calibration reduces mean fused signal error in 14 of 16 settings across GAT, low-rank completion, NodeMean, and GlobalMean (Table S7).** Under the specified normalization, fusion weights depend on calibrated in-strengths. E2 and E7 test this principle using a calibrator learned from the corresponding development completions for each estimator, with its completed adjacency preserved. The comparisons demonstrate the applicability of strength-guided calibration across the evaluated completion methods.
+**The calibration principle extends across four completion methods, reducing mean fused signal error in 14 of 16 settings (Table S7).** In addition to the direct-strength and direct-weight GNN comparisons in E5, E2 and E7 evaluate calibration with GAT, low-rank completion, NodeMean, and GlobalMean. Under the specified normalization, fusion weights depend on calibrated in-strengths. A calibrator is learned from the corresponding development completions for each estimator, with its completed adjacency preserved. These comparisons demonstrate the applicability of strength-guided calibration across the evaluated completion methods.
 
 #### AI disclosure
 
