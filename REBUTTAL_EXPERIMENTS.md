@@ -519,3 +519,5 @@ The tables below present the complete aggregate results. Tables A1–A21 provide
 | Uniform | 70% | paper-frozen | Raw-GAT | 2̲.̲9̲8̲4̲0̲ | 0.7942 | 0̲.̲0̲6̲4̲2̲ | 0.0204 | 0̲.̲0̲0̲3̲8̲2̲ | 0.0026 | 0.1588 | 0.0290 |
 | Uniform | 70% | uniform-transfer | Direct-Strength | 3.1791 | 0.7370 | 0.0657 | 0.0205 | 0.00395 | 0.0028 | N/A | N/A |
 | Uniform | 70% | uniform-transfer | Direct-Weight | N/A | N/A | 0.0886 | 0.0196 | 0.00820 | 0.0067 | N/A | N/A |
+
+In Table A21, the lowest and second-lowest distinct mean errors are compared within each combination of missingness mechanism and graph observation ratio.

@@ -146,14 +146,16 @@ Detailed metrics: [Table A3](REBUTTAL_EXPERIMENTS.md).
 
 | Nodes | Observation | Raw-GAT E<sub>x</sub> | ASGC E<sub>x</sub> | Reduction | Calibration time (ms) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 40% | 0̲.̲0̲0̲8̲5̲ | **0.0069** | 18.0% | 0.62 |
-| 10 | 70% | **0.0043** | 0̲.̲0̲0̲4̲5̲ | -3.6% | 0.64 |
-| 20 | 40% | 0̲.̲0̲0̲3̲2̲ | **0.0030** | 4.5% | 0.86 |
-| 20 | 70% | 0̲.̲0̲0̲1̲7̲ | **0.0015** | 15.9% | 0.85 |
-| 40 | 40% | 0̲.̲0̲0̲1̲6̲ | **0.0011** | 30.0% | 1.46 |
-| 40 | 70% | 0̲.̲0̲0̲0̲9̲ | **0.0006** | 38.4% | 1.52 |
-| 80 | 40% | 0̲.̲0̲0̲1̲7̲ | **0.0009** | 49.3% | 2.67 |
-| 80 | 70% | 0̲.̲0̲0̲0̲8̲ | **0.0003** | 56.1% | 2.60 |
+| 10 | 40% | 0̲.̲0̲0̲8̲4̲5̲8̲9̲6̲ | **0.00693758** | 18.0% | 0.62 |
+| 10 | 70% | **0.00434130** | 0̲.̲0̲0̲4̲4̲9̲6̲4̲3̲ | -3.6% | 0.64 |
+| 20 | 40% | 0̲.̲0̲0̲3̲1̲9̲2̲2̲0̲ | **0.00304699** | 4.5% | 0.86 |
+| 20 | 70% | 0̲.̲0̲0̲1̲7̲2̲5̲4̲1̲ | **0.00145048** | 15.9% | 0.85 |
+| 40 | 40% | 0̲.̲0̲0̲1̲5̲7̲4̲9̲8̲ | **0.00110181** | 30.0% | 1.46 |
+| 40 | 70% | 0̲.̲0̲0̲0̲9̲4̲2̲4̲6̲ | **0.00058084** | 38.4% | 1.52 |
+| 80 | 40% | 0̲.̲0̲0̲1̲7̲3̲9̲6̲5̲ | **0.00088194** | 49.3% | 2.67 |
+| 80 | 70% | 0̲.̲0̲0̲0̲7̲8̲0̲2̲2̲ | **0.00034278** | 56.1% | 2.60 |
+
+Relative reductions are calculated from the unrounded original values.
 
 Additional timing and memory measurements are reported in Table A3.
 
@@ -234,14 +236,16 @@ Detailed metrics: [Tables A11 and A19](REBUTTAL_EXPERIMENTS.md).
 
 | Dataset | Completion | Fusion error (40% observation) before → after | Reduction | Fusion error (70% observation) before → after | Reduction |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Synthetic | Raw-GAT | 0̲.̲0̲0̲6̲9̲ → 0.0058 | 16.7% | 0̲.̲0̲0̲3̲1̲4̲6̲4̲ → **0.0028530** | 9.3% |
-| Synthetic | LowRank | 0.0101 → 0̲.̲0̲0̲5̲6̲ | 44.7% | 0.0074589 → 0̲.̲0̲0̲2̲9̲0̲8̲5̲ | 61.0% |
-| Synthetic | NodeMean | 0.0075 → **0.0049** | 34.8% | 0.0035633 → 0.0030152 | 15.4% |
-| Synthetic | GlobalMean | **0.0066** → 0.0061 | 7.6% | **0.0031459** → 0.0032011 | -1.8% |
-| METR-LA | Raw-GAT | 4.8785 → 2.9045 | 40.5% | 2.8176325 → 1.9829750 | 29.6% |
-| METR-LA | LowRank | 3.7306 → 2.6157 | 29.9% | 2.7748101 → 1.9555384 | 29.5% |
-| METR-LA | NodeMean | 3̲.̲4̲8̲0̲9̲ → **2.5204** | 27.6% | 2̲.̲2̲9̲2̲6̲8̲0̲0̲ → **1.8312972** | 20.1% |
-| METR-LA | GlobalMean | **2.6414** → 2̲.̲5̲6̲4̲2̲ | 2.9% | **1.8340564** → 1̲.̲8̲6̲7̲6̲5̲6̲6̲ | -1.8% |
+| Synthetic | Raw-GAT | 0̲.̲0̲0̲6̲9̲4̲0̲3̲3̲ → 0.00578173 | 16.7% | 0̲.̲0̲0̲3̲1̲4̲6̲4̲4̲ → **0.00285298** | 9.3% |
+| Synthetic | LowRank | 0.01010570 → 0̲.̲0̲0̲5̲5̲8̲6̲4̲5̲ | 44.7% | 0.00745886 → 0̲.̲0̲0̲2̲9̲0̲8̲4̲8̲ | 61.0% |
+| Synthetic | NodeMean | 0.00751973 → **0.00490226** | 34.8% | 0.00356328 → 0.00301520 | 15.4% |
+| Synthetic | GlobalMean | **0.00661376** → 0.00610972 | 7.6% | **0.00314592** → 0.00320114 | -1.8% |
+| METR-LA | Raw-GAT | 4.87849 → 2.90451 | 40.5% | 2.81763 → 1.98297 | 29.6% |
+| METR-LA | LowRank | 3.73062 → 2.61571 | 29.9% | 2.77481 → 1.95554 | 29.5% |
+| METR-LA | NodeMean | 3̲.̲4̲8̲0̲8̲9̲ → **2.52041** | 27.6% | 2̲.̲2̲9̲2̲6̲8̲ → **1.83130** | 20.1% |
+| METR-LA | GlobalMean | **2.64139** → 2̲.̲5̲6̲4̲2̲4̲ | 2.9% | **1.83406** → 1̲.̲8̲6̲7̲6̲6̲ | -1.8% |
+
+Relative reductions are calculated from the unrounded original values.
 
 [Synthetic summary](results/rebuttal/followup/synthetic/e7_summary.csv) · [METR-LA summary](results/rebuttal/followup/METR-LA/e7_summary.csv) · [Synthetic paired results](results/rebuttal/followup/synthetic/e7_paired.csv) · [METR-LA paired results](results/rebuttal/followup/METR-LA/e7_paired.csv)
 
